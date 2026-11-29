@@ -406,6 +406,37 @@
  ],
  "exhibits": [
   {
+   "id": "x-sichongxi",
+   "city": "屏東",
+   "emoji": "🏮",
+   "title": "四重溪溫泉季",
+   "hot": "12/4 開幕",
+   "date": "12/4 – 2027/3/1",
+   "start": "2026-12-04",
+   "end": "2027-03-01",
+   "time": "傍晚點燈\n點燈時間以官方公告為準",
+   "place": "四重溪溫泉公園（車城鄉溫泉村）",
+   "map": "四重溪溫泉公園",
+   "cost": "公園燈區自由逛，泡湯另計",
+   "free": false,
+   "night": true,
+   "signup": false,
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "kids": "全年齡",
+   "points": [
+    "日式燈飾和光影藝術",
+    "溫泉市集、溫泉路跑",
+    "公園有免費泡腳池",
+    "期間限定郵輪巴士"
+   ],
+   "tip": "高雄開車約 2 小時\n住一晚泡湯看燈最輕鬆",
+   "src": "https://supertaste.tvbs.com.tw/travel/362226",
+   "srcName": "食尚玩家"
+  },
+  {
    "id": "x-tiger",
    "city": "高雄",
    "emoji": "🐯",
