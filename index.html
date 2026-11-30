@@ -230,6 +230,30 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",s
 
 .end{margin-top:30px;text-align:center;font-size:12.5px;color:var(--sub)}
 .end svg{width:120px;display:block;margin:0 auto 6px}
+
+/* tabs */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:5px;margin-top:14px}
+.tabb{border:0;background:transparent;border-radius:999px;padding:9px 0;font-family:"Huninn","Noto Sans TC",sans-serif;font-size:15.5px;color:var(--sub);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tabb.on{background:var(--tea);color:#fff;box-shadow:0 2px 0 var(--tea-d)}
+.tabb .ic{width:1.3em;height:1.3em;vertical-align:-.3em}
+body.shops #evView{display:none}
+body:not(.shops) #shopView{display:none}
+/* shops */
+.shop{background:var(--paper);border:1.5px solid var(--line);border-radius:22px;padding:14px 16px;margin-bottom:12px;position:relative}
+.shop .top{padding-right:40px}
+.shop .emo{flex:0 0 46px;height:46px;border-radius:15px}
+.shop .emo .ic{width:34px;height:34px}
+.shop h3{margin:0;font-size:17px;line-height:1.4;font-weight:700}
+.shop p{margin:8px 0 0;font-size:14.5px}
+.shop .kid{margin-top:8px;background:var(--cream);border-radius:12px;padding:7px 11px;font-size:13.5px}
+.shop .kid.pr{background:#fdf3e4}
+.shop .lks{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.lkb{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:6px 14px;font-size:13.5px;text-decoration:none;color:#fff !important}
+.lkb.gm{background:#7fae8f;box-shadow:0 2px 0 #5f8d6f}
+.lkb.ig{background:#d98a8a;box-shadow:0 2px 0 #b86b6b}
+.area-h{font-family:"Huninn","Noto Sans TC",sans-serif;font-size:16px;margin:18px 4px 8px;color:var(--tea-d)}
+.shop-empty{display:flex;gap:12px;align-items:center;background:var(--paper);border:1.5px dashed #d8c3a8;border-radius:20px;padding:16px;font-size:14px;color:var(--sub)}
+.shop-empty svg{flex:0 0 46px}
 </style>
 </head>
 <body>
@@ -270,6 +294,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",s
     </div>
   </header>
 
+  <div class="tabs" role="tablist">
+    <button class="tabb on" data-tab="events" role="tab">📅 週末活動</button>
+    <button class="tabb" data-tab="shops" role="tab">🍰 好店清單</button>
+  </div>
+
+<div id="evView">
   <nav class="qnav" id="qnav">
     <a data-t="favSec" class="qn" style="--c:#fde4dc"><i>💗</i><span>我的收藏</span><b class="badge" id="favN"></b></a>
     <a data-t="todaySec" class="qn" style="--c:#e9e2f3"><i>🌙</i><span>今晚</span></a>
@@ -344,6 +374,25 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",s
     <h2 class="sec-t h">🛝 放電基地 <small>沒活動也不怕，隨時都能去</small></h2>
     <div class="al" id="always"></div>
   </section>
+
+</div>
+
+<div id="shopView">
+  <section class="sec" style="margin-top:18px">
+    <h2 class="sec-t h">🍰 南部好店清單 <small>網友真心推薦的餐廳和小店</small></h2>
+    <div class="bar" style="margin-top:0">
+      <div class="chips" id="shopCity">
+        <button class="chip on" data-c="全部">全部</button>
+        <button class="chip kh" data-c="高雄">高雄</button>
+        <button class="chip tn" data-c="台南">台南</button>
+        <button class="chip pt" data-c="屏東">屏東</button>
+      </div>
+      <div class="chips sm" id="shopType" style="margin-top:8px"></div>
+      <div class="count" id="shopCount"></div>
+    </div>
+    <div id="shopList"></div>
+  </section>
+</div>
 
   <div class="end">
     <svg viewBox="0 0 120 30" aria-hidden="true">
@@ -467,6 +516,7 @@ function init(d){
   (d.always||[]).forEach(e=>CUR['a:'+e.title]={k:'a',d:e});
   (d.more||[]).forEach(e=>CUR['m:'+e.title]={k:'m',d:e});
   Object.keys(FAV).forEach(k=>{const c=CUR[k]; if(c){FAV[k].k=c.k;FAV[k].d=c.d;FAV[k].end=endOf(c.k,c.d);}});
+  addShopsCur();
   saveFav();
   render();
   renderFav(true);
@@ -489,7 +539,7 @@ function lastDate(s){
   return `${y}-${String(mo).padStart(2,'0')}-${String(dy).padStart(2,'0')}`;
 }
 function endOf(k,d){
-  if(k==='a') return null;                                   // 放電基地：沒有期限
+  if(k==='a'||k==='s') return null;                                   // 放電基地：沒有期限
   if(k==='x'){ if(d.end&&d.end>='2099') return null; return d.end||lastDate(d.date); }  // 常設展沒有期限
   if(k==='p') return lastDate(d.period)||d.saleEnd||null;    // 預售：到展期結束
   return d.end||lastDate(d.date)||(D&&D.sun)||null;          // 一般活動
@@ -517,11 +567,13 @@ function favBody(f){
   if(f.k==='x') return card(d,false,true).replace(/ id="[^"]*"/,'');
   if(f.k==='p') return preHtml(d);
   if(f.k==='a') return alHtml(d);
+  if(f.k==='s') return shopHtml(d);
   return '';
 }
 function favMeta(f){
   const d=f.d, city=esc(d.city||'');
   if(f.k==='a') return `${city}・隨時都能去`;
+  if(f.k==='s') return `${city}・${esc(d.area||'')}${d.type?'・'+esc(d.type):''}`;
   if(f.k==='p'){const e=f.end; return e?`${city}・展到 ${+e.slice(0,4)!==+twToday().slice(0,4)?e.slice(0,4)+'/':''}${+e.slice(5,7)}/${+e.slice(8,10)}`:`${city}・預售中`;}
   return `${city}・${esc(d.date||'')}`;
 }
@@ -541,7 +593,7 @@ function renderFav(onLoad){
       const ec=f.k==='tw'?'tw':(cls[d.city]||'kh');
       const body=f.k==='m'?`<a class="fv-go" href="${esc(d.url)}" target="_blank" rel="noopener">看詳細資訊 ↗</a>`:favBody(f);
       return `<details class="fv"><summary><div class="fe ${ec}">${esc(d.emoji||'📌')}</div>
-        <div class="fb"><div class="ft">${esc(d.title)}</div><div class="fm">${favMeta(f)}${left}</div></div>
+        <div class="fb"><div class="ft">${esc(d.title||d.name)}</div><div class="fm">${favMeta(f)}${left}</div></div>
         <span class="arrow">▾</span>${favBtn(k)}</summary><div class="fbody">${body}</div></details>`;}).join('')
       +'<div class="fv-hint">點一下看詳細・再按 ♥ 就取消收藏</div>';
   }
@@ -558,7 +610,7 @@ document.querySelectorAll('#cityChips .chip').forEach(b=>b.onclick=()=>{city=b.d
 document.querySelectorAll('#optChips .chip').forEach(b=>b.onclick=()=>{const o=b.dataset.o;opts.has(o)?opts.delete(o):opts.add(o);syncChips();render();});
 
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(window._tt);window._tt=setTimeout(()=>el.classList.remove('on'),2200);}
-const BUILD='202611131230';
+const BUILD='202611300935';
 const LOADED=Date.now();
 async function checkNew(manual){
   const b=document.getElementById('reloadBtn'); if(manual) b.classList.add('spin');
@@ -733,6 +785,62 @@ new MutationObserver(ms=>ms.forEach(m=>{
   if(m.type==='characterData'){ if(m.target.parentNode) iconify(m.target.parentNode); return; }
   m.addedNodes.forEach(x=>{ if(x.nodeType===1&&x.nodeName!=='svg') iconify(x); else if(x.nodeType===3&&x.parentNode) iconify(x.parentNode); });
 })).observe(document.body,{childList:true,subtree:true,characterData:true});
+
+/* ===== 好店清單 ===== */
+let S=null, sCity='全部', sType='全部';
+function shopHtml(s){
+  const c=cls[s.city]||'kh';
+  const tags=[`<span class="tag city">${esc(s.city)}</span>`];
+  if(s.area) tags.push(`<span class="tag">${esc(s.area)}</span>`);
+  if(s.type) tags.push(`<span class="tag">${esc(s.type)}</span>`);
+  const gm=s.gmap||mapUrl(s.map||(s.name+' '+(s.area||s.city||'')));
+  const lk=[`<a class="lkb gm" href="${esc(gm)}" target="_blank" rel="noopener">📍 Google 地圖</a>`];
+  if(s.ig) lk.push(`<a class="lkb ig" href="${esc(s.ig)}" target="_blank" rel="noopener">📷 IG</a>`);
+  return `<article class="shop ${c}">${favBtn('s:'+s.id)}
+    <div class="top"><div class="emo">${esc(s.emoji||'🍰')}</div>
+      <div><div class="tags">${tags.join('')}</div><h3>${esc(s.name)}</h3></div></div>
+    ${s.desc?`<p>${esc(s.desc).replace(/\n/g,'<br>')}</p>`:''}
+    ${s.price?`<div class="kid pr">💰 ${esc(s.price).replace(/\n/g,'<br>')}</div>`:''}
+    ${s.kids?`<div class="kid">👶 ${esc(s.kids).replace(/\n/g,'<br>')}</div>`:''}
+    <div class="lks">${lk.join('')}</div></article>`;
+}
+function addShopsCur(){((S&&S.shops)||[]).forEach(s=>{const k='s:'+s.id;CUR[k]={k:'s',d:s};if(FAV[k]){FAV[k].k='s';FAV[k].d=s;FAV[k].end=null;}});}
+function renderShops(){
+  const box=document.getElementById('shopList');
+  if(!S){box.innerHTML='<div class="empty">載入中…</div>';return;}
+  const all=S.shops||[];
+  const types=['全部',...new Set(all.map(s=>s.type).filter(Boolean))];
+  if(!types.includes(sType)) sType='全部';
+  document.getElementById('shopType').innerHTML=types.length>2?types.map(t=>`<button class="chip${t===sType?' on':''}" data-t="${esc(t)}">${esc(t)}</button>`).join(''):'';
+  document.querySelectorAll('#shopType .chip').forEach(b=>b.onclick=()=>{sType=b.dataset.t;renderShops();});
+  document.querySelectorAll('#shopCity .chip').forEach(x=>x.classList.toggle('on',x.dataset.c===sCity));
+  const order={'高雄':0,'台南':1,'屏東':2};
+  const L=all.filter(s=>(sCity==='全部'||s.city===sCity)&&(sType==='全部'||s.type===sType))
+    .sort((a,b)=>((order[a.city]??9)-(order[b.city]??9))||(a.area||'').localeCompare(b.area||'','zh-Hant'));
+  document.getElementById('shopCount').textContent=all.length?`共 ${L.length} 家`:'';
+  if(!all.length){
+    box.innerHTML=`<div class="shop-empty"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="#fbf1d9"/><ellipse cx="23" cy="25" rx="12" ry="10.5" fill="#b5534a"/><circle cx="19" cy="25" r="1.4" fill="#3b2a20"/><circle cx="27" cy="25" r="1.4" fill="#3b2a20"/><path d="M20.5 29 Q23 31 25.5 29" stroke="#3b2a20" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M23 14 Q25.5 10 29 11.5" stroke="#7fae8f" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <div>好店整理中<br>很快就會放上來喔 🌱</div></div>`;
+  }else if(!L.length){
+    box.innerHTML='<div class="empty">這個條件下還沒有店家 🌱</div>';
+  }else{
+    let h='',cur='';
+    L.forEach(s=>{const g=s.city+'・'+(s.area||'其他');if(g!==cur){cur=g;h+=`<div class="area-h">${esc(g)}</div>`;}h+=shopHtml(s);});
+    box.innerHTML=h;
+  }
+  syncHearts();
+}
+document.querySelectorAll('#shopCity .chip').forEach(b=>b.onclick=()=>{sCity=b.dataset.c;renderShops();});
+function setTab(t){
+  document.body.classList.toggle('shops',t==='shops');
+  document.querySelectorAll('.tabb').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  try{history.replaceState(null,'',t==='shops'?'#shops':location.pathname+location.search);}catch(_){}
+  if(t==='shops') renderShops();
+  const tb=document.querySelector('.tabs'); if(tb&&window.scrollY>tb.offsetTop) window.scrollTo({top:Math.max(0,tb.offsetTop-12)});
+}
+document.querySelectorAll('.tabb').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+if(location.hash==='#shops') setTab('shops');
+fetch('shops.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{shops:[]}).catch(()=>({shops:[]})).then(j=>{S=j||{shops:[]};addShopsCur();saveFav();renderShops();if(D)renderFav(false);});
 
 fetch('events.json?v='+Date.now()).then(r=>r.json()).then(init).catch(()=>{
   document.getElementById('list').innerHTML='<div class="empty">資料載入失敗，請重新整理頁面 🙏</div>';
