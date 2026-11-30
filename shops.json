@@ -289,6 +289,62 @@
    "votes": 2,
    "desc": "大寮中庄的關東煮\n在地人點名的小吃",
    "map": "黑輪坤 大寮"
+  },
+  {
+   "id": "mian78",
+   "city": "高雄",
+   "area": "鳳山區",
+   "type": "日式料理",
+   "emoji": "🍜",
+   "name": "麵柒八 拉麵",
+   "votes": 4,
+   "desc": "鳳山拉麵串裡最多人點名\n網友說湯頭濃郁、吃完會比較",
+   "map": "麵柒八 鳳山"
+  },
+  {
+   "id": "cuntun-ramen",
+   "city": "高雄",
+   "area": "鳳山區",
+   "type": "日式料理",
+   "emoji": "🍜",
+   "name": "村豚拉麵",
+   "votes": 3,
+   "desc": "網友說「不輸日本的拉麵」\n有人的媽媽特地帶來吃",
+   "map": "村豚拉麵 鳳山"
+  },
+  {
+   "id": "yaojin",
+   "city": "高雄",
+   "area": "鳳山區",
+   "type": "日式料理",
+   "emoji": "🍜",
+   "name": "珧金",
+   "votes": 2,
+   "desc": "「鳳山有好吃的拉麵嗎」串裡\n兩位網友推薦",
+   "map": "珧金 鳳山"
+  },
+  {
+   "id": "mydaily-bev",
+   "city": "高雄",
+   "area": "鳳山區",
+   "type": "早午餐",
+   "emoji": "🍳",
+   "name": "My Daily Beverage.Co",
+   "votes": 2,
+   "desc": "明太子麵包鬆軟好香\n份量大、蔬菜多",
+   "kids": "網友說用餐沒有時間限制",
+   "map": "My Daily Beverage.Co 鳳山"
+  },
+  {
+   "id": "morning-deer",
+   "city": "高雄",
+   "area": "鳳山區",
+   "type": "早午餐",
+   "emoji": "🍳",
+   "name": "早·迷鹿 Morning Deer",
+   "votes": 2,
+   "desc": "鳳山在地人愛吃的早午餐\n有網友說「超頂」",
+   "map": "早·迷鹿 Morning Deer 鳳山"
   }
  ]
 }
