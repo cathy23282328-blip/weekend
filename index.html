@@ -247,6 +247,12 @@ body:not(.shops) #shopView{display:none}
 .shop p{margin:8px 0 0;font-size:14.5px}
 .shop .kid{margin-top:8px;background:var(--cream);border-radius:12px;padding:7px 11px;font-size:13.5px}
 .shop .kid.pr{background:#fdf3e4}
+.chip .cn{font-weight:500;font-size:11.5px;opacity:.75;margin-left:2px}
+.fv.sh .fm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fv.sh .fbody .shop{margin:0;border-radius:16px}
+#shopArea .chip{background:#fbf5ea}
+#shopArea .chip.on{background:var(--tea);border-color:var(--tea);color:#fff}
+#shopType .chip{font-size:12.5px;padding:3px 11px}
 .shop .lks{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .lkb{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:6px 14px;font-size:13.5px;text-decoration:none;color:#fff !important}
 .lkb.gm{background:#7fae8f;box-shadow:0 2px 0 #5f8d6f}
@@ -381,13 +387,9 @@ body:not(.shops) #shopView{display:none}
   <section class="sec" style="margin-top:18px">
     <h2 class="sec-t h">🍰 南部好店清單 <small>網友真心推薦的餐廳和小店</small></h2>
     <div class="bar" style="margin-top:0">
-      <div class="chips" id="shopCity">
-        <button class="chip on" data-c="全部">全部</button>
-        <button class="chip kh" data-c="高雄">高雄</button>
-        <button class="chip tn" data-c="台南">台南</button>
-        <button class="chip pt" data-c="屏東">屏東</button>
-      </div>
-      <div class="chips sm" id="shopType" style="margin-top:8px"></div>
+      <div class="chips" id="shopCity"></div>
+      <div class="chips sm" id="shopArea" style="margin-top:8px"></div>
+      <div class="chips sm" id="shopType" style="margin-top:6px"></div>
       <div class="count" id="shopCount"></div>
     </div>
     <div id="shopList"></div>
@@ -610,7 +612,7 @@ document.querySelectorAll('#cityChips .chip').forEach(b=>b.onclick=()=>{city=b.d
 document.querySelectorAll('#optChips .chip').forEach(b=>b.onclick=()=>{const o=b.dataset.o;opts.has(o)?opts.delete(o):opts.add(o);syncChips();render();});
 
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(window._tt);window._tt=setTimeout(()=>el.classList.remove('on'),2200);}
-const BUILD='202611300935';
+const BUILD='202611301030';
 const LOADED=Date.now();
 async function checkNew(manual){
   const b=document.getElementById('reloadBtn'); if(manual) b.classList.add('spin');
@@ -787,12 +789,14 @@ new MutationObserver(ms=>ms.forEach(m=>{
 })).observe(document.body,{childList:true,subtree:true,characterData:true});
 
 /* ===== 好店清單 ===== */
-let S=null, sCity='全部', sType='全部';
+let S=null, sCity='', sArea='全部', sType='全部';
+const CITY_ORDER=['高雄','台南','屏東'];
 function shopHtml(s){
   const c=cls[s.city]||'kh';
   const tags=[`<span class="tag city">${esc(s.city)}</span>`];
   if(s.area) tags.push(`<span class="tag">${esc(s.area)}</span>`);
   if(s.type) tags.push(`<span class="tag">${esc(s.type)}</span>`);
+  if(s.kidsOk) tags.push(`<span class="tag free">${esc(s.kidsOk)}</span>`);
   const gm=s.gmap||mapUrl(s.map||(s.name+' '+(s.area||s.city||'')));
   const lk=[`<a class="lkb gm" href="${esc(gm)}" target="_blank" rel="noopener">📍 Google 地圖</a>`];
   if(s.ig) lk.push(`<a class="lkb ig" href="${esc(s.ig)}" target="_blank" rel="noopener">📷 IG</a>`);
@@ -804,33 +808,54 @@ function shopHtml(s){
     ${s.kids?`<div class="kid">👶 ${esc(s.kids).replace(/\n/g,'<br>')}</div>`:''}
     <div class="lks">${lk.join('')}</div></article>`;
 }
+function shopRow(s){
+  const c=cls[s.city]||'kh';
+  const short=s.cost||String(s.price||'').split('\n')[0];
+  return `<details class="fv sh"><summary><div class="fe ${c}">${esc(s.emoji||'🍰')}</div>
+    <div class="fb"><div class="ft">${esc(s.name)}</div><div class="fm">${esc(s.area||'')}${s.type?'・'+esc(s.type):''}${short?'・'+esc(short):''}</div></div>
+    <span class="arrow">▾</span>${favBtn('s:'+s.id)}</summary><div class="fbody">${shopHtml(s)}</div></details>`;
+}
 function addShopsCur(){((S&&S.shops)||[]).forEach(s=>{const k='s:'+s.id;CUR[k]={k:'s',d:s};if(FAV[k]){FAV[k].k='s';FAV[k].d=s;FAV[k].end=null;}});}
+function chipBtn(val,label,n,on,extra){return `<button class="chip${extra||''}${on?' on':''}" data-v="${esc(val)}">${esc(label)}${n!=null?` <b class="cn">${n}</b>`:''}</button>`;}
 function renderShops(){
   const box=document.getElementById('shopList');
   if(!S){box.innerHTML='<div class="empty">載入中…</div>';return;}
   const all=S.shops||[];
-  const types=['全部',...new Set(all.map(s=>s.type).filter(Boolean))];
+  const cities=CITY_ORDER.filter(c=>all.some(s=>s.city===c)).concat([...new Set(all.map(s=>s.city))].filter(c=>!CITY_ORDER.includes(c)));
+  if(!cities.includes(sCity)){sCity=cities[0]||'';sArea='全部';}
+  const cc=document.getElementById('shopCity');
+  cc.innerHTML=cities.map(c=>chipBtn(c,c,all.filter(s=>s.city===c).length,c===sCity,' '+(cls[c]||''))).join('');
+  cc.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{if(sCity!==b.dataset.v){sCity=b.dataset.v;sArea='全部';sType='全部';}renderShops();});
+  const inCity=all.filter(s=>s.city===sCity);
+  const areas=[...new Set(inCity.map(s=>s.area||'其他'))].sort((a,b)=>a.localeCompare(b,'zh-Hant'));
+  if(!areas.includes(sArea)) sArea='全部';
+  const ac=document.getElementById('shopArea');
+  ac.style.display=areas.length>1?'':'none';
+  ac.innerHTML=chipBtn('全部','全部區',null,sArea==='全部')+areas.map(a=>chipBtn(a,a,inCity.filter(s=>(s.area||'其他')===a).length,a===sArea)).join('');
+  ac.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{sArea=b.dataset.v;renderShops();});
+  const inArea=inCity.filter(s=>sArea==='全部'||(s.area||'其他')===sArea);
+  const types=['全部',...new Set(inArea.map(s=>s.type).filter(Boolean))];
   if(!types.includes(sType)) sType='全部';
-  document.getElementById('shopType').innerHTML=types.length>2?types.map(t=>`<button class="chip${t===sType?' on':''}" data-t="${esc(t)}">${esc(t)}</button>`).join(''):'';
-  document.querySelectorAll('#shopType .chip').forEach(b=>b.onclick=()=>{sType=b.dataset.t;renderShops();});
-  document.querySelectorAll('#shopCity .chip').forEach(x=>x.classList.toggle('on',x.dataset.c===sCity));
-  const order={'高雄':0,'台南':1,'屏東':2};
-  const L=all.filter(s=>(sCity==='全部'||s.city===sCity)&&(sType==='全部'||s.type===sType))
-    .sort((a,b)=>((order[a.city]??9)-(order[b.city]??9))||(a.area||'').localeCompare(b.area||'','zh-Hant'));
-  document.getElementById('shopCount').textContent=all.length?`共 ${L.length} 家`:'';
+  const tc=document.getElementById('shopType');
+  tc.style.display=types.length>2?'':'none';
+  tc.innerHTML=types.length>2?types.map(t=>chipBtn(t,t==='全部'?'全部類型':t,null,t===sType)).join(''):'';
+  tc.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{sType=b.dataset.v;renderShops();});
+  const L=inArea.filter(s=>sType==='全部'||s.type===sType)
+    .sort((a,b)=>(a.area||'').localeCompare(b.area||'','zh-Hant')||(b.votes||0)-(a.votes||0));
+  document.getElementById('shopCount').textContent=all.length?`${sCity}${sArea==='全部'?'':'・'+sArea} 共 ${L.length} 家・點一下看詳細`:'';
   if(!all.length){
-    box.innerHTML=`<div class="shop-empty"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="#fbf1d9"/><ellipse cx="23" cy="25" rx="12" ry="10.5" fill="#b5534a"/><circle cx="19" cy="25" r="1.4" fill="#3b2a20"/><circle cx="27" cy="25" r="1.4" fill="#3b2a20"/><path d="M20.5 29 Q23 31 25.5 29" stroke="#3b2a20" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M23 14 Q25.5 10 29 11.5" stroke="#7fae8f" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
-      <div>好店整理中<br>很快就會放上來喔 🌱</div></div>`;
+    box.innerHTML=`<div class="shop-empty"><div>好店整理中<br>很快就會放上來喔 🌱</div></div>`;
   }else if(!L.length){
     box.innerHTML='<div class="empty">這個條件下還沒有店家 🌱</div>';
-  }else{
+  }else if(sArea==='全部'&&areas.length>1){
     let h='',cur='';
-    L.forEach(s=>{const g=s.city+'・'+(s.area||'其他');if(g!==cur){cur=g;h+=`<div class="area-h">${esc(g)}</div>`;}h+=shopHtml(s);});
+    L.forEach(s=>{const g=s.area||'其他';if(g!==cur){cur=g;h+=`<div class="area-h">${esc(g)}</div>`;}h+=shopRow(s);});
     box.innerHTML=h;
+  }else{
+    box.innerHTML=L.map(shopRow).join('');
   }
   syncHearts();
 }
-document.querySelectorAll('#shopCity .chip').forEach(b=>b.onclick=()=>{sCity=b.dataset.c;renderShops();});
 function setTab(t){
   document.body.classList.toggle('shops',t==='shops');
   document.querySelectorAll('.tabb').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
