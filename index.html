@@ -260,6 +260,32 @@ body:not(.shops) #shopView{display:none}
 .area-h{font-family:"Huninn","Noto Sans TC",sans-serif;font-size:16px;margin:18px 4px 8px;color:var(--tea-d)}
 .shop-empty{display:flex;gap:12px;align-items:center;background:var(--paper);border:1.5px dashed #d8c3a8;border-radius:20px;padding:16px;font-size:14px;color:var(--sub)}
 .shop-empty svg{flex:0 0 46px}
+/* share */
+.shr{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:999px;background:#eaf5e6;color:#3f7a45;padding:5px 13px 5px 10px;font-size:13px;
+ font-family:inherit;cursor:pointer;box-shadow:inset 0 0 0 1.5px #cfe5c8;-webkit-tap-highlight-color:transparent;line-height:1.4}
+.shr svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.shr:active{transform:scale(.96)}
+.fbtns{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ac .lk{align-items:center}.ac .shr{font-size:12px;padding:3px 11px 3px 8px}
+.shr.pg{background:linear-gradient(135deg,#e6f3e1,#d6ecd0);font-family:"Huninn","Noto Sans TC",sans-serif;font-size:13.5px;padding:6px 14px 6px 10px}
+.sh-mask{position:fixed;inset:0;background:rgba(74,59,48,.38);z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+.sh-mask.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;background:var(--paper);border-radius:26px 26px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));
+ max-width:560px;margin:0 auto;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.3,1);box-shadow:0 -6px 24px rgba(74,59,48,.15)}
+.sheet.on{transform:none}
+.sheet .grab{width:42px;height:5px;border-radius:3px;background:#e4d6c4;margin:0 auto 10px}
+.sheet h4{margin:0 0 8px;font-family:"Huninn","Noto Sans TC",sans-serif;font-size:18px;display:flex;align-items:center;gap:8px}
+.sheet .pv{background:var(--cream);border:1.5px dashed var(--line);border-radius:16px;padding:10px 12px;font-size:13.5px;white-space:pre-wrap;word-break:break-all;
+ max-height:34vh;overflow:auto;color:var(--ink);line-height:1.6}
+.sheet .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.sheet .act{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;font-family:inherit;font-size:13px;color:var(--ink);
+ cursor:pointer;text-decoration:none;padding:0;-webkit-tap-highlight-color:transparent}
+.sheet .act i{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-style:normal;font-size:24px}
+.sheet .act.line i{background:#06c755;color:#fff;font-family:Arial,sans-serif;font-weight:900;font-size:15px;letter-spacing:.5px}
+.sheet .act.cp i{background:#fbe9dc}
+.sheet .act.more i{background:#efe8f3}
+.sheet .act:active i{transform:scale(.94)}
+.sheet .close{display:block;width:100%;margin-top:14px;border:0;border-radius:999px;background:var(--cream);color:var(--sub);padding:10px;font-size:14.5px;font-family:inherit;cursor:pointer}
 </style>
 </head>
 <body>
@@ -287,7 +313,7 @@ body:not(.shops) #shopView{display:none}
       <button class="reload" id="reloadBtn" aria-label="重新整理">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M19.8 3.8v4.6h-4.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.2" fill="#e9967a"/></svg>
         <span>重新整理</span>
-      </button></div>
+      </button><button class="shr pg" data-s="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"/></svg>分享這一頁</button></div>
     <div class="note">
       <svg class="bean" viewBox="0 0 40 40" aria-hidden="true">
         <ellipse cx="20" cy="21" rx="15" ry="13" fill="#b5534a"/>
@@ -419,6 +445,8 @@ let D=null, city='全部', opts=new Set();
 function hasDay(e,day){return (e.days||['sat','sun']).includes(day);}
 function placeHtml(p){p=esc(p);const i=p.indexOf('（');return i>0?p.slice(0,i)+'<br><span class="addr">'+p.slice(i+1).replace(/）$/,'')+'</span>':p;}
 const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.4-4.5-9.2-9.1C1.5 7.9 3.5 4.6 6.9 4.6c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.4 0 5.4 3.3 4.1 6.6-1.8 4.6-9.2 9.1-9.2 9.1z" stroke-linejoin="round"/></svg>';
+const SHARE_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"/></svg>';
+const shrBtn=k=>`<button class="shr" data-s="${esc(k)}">${SHARE_IC}分享</button>`;
 const favBtn=k=>`<button class="fav" data-k="${esc(k)}" aria-label="收藏">${HEART}</button>`;
 function card(e,tw,ex){
   const c=tw?'tw':(cls[e.city]||'kh')+(ex?' ex':'');
@@ -441,7 +469,7 @@ function card(e,tw,ex){
     </dl>
     <ul class="pts">${(e.points||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
     ${e.tip?`<div class="tip">💡 ${esc(e.tip).replace(/\n/g,'<br>')}</div>`:''}
-    <div class="foot"><span>資料來源：${esc(e.srcName||'')}</span><a class="btn" href="${esc(e.src)}" target="_blank" rel="noopener">看詳細資訊 ↗</a></div>
+    <div class="foot"><span>資料來源：${esc(e.srcName||'')}</span><span class="fbtns">${shrBtn(fk)}<a class="btn" href="${esc(e.src)}" target="_blank" rel="noopener">看詳細資訊 ↗</a></span></div>
   </article>`;
 }
 function render(){
@@ -474,7 +502,7 @@ function moreHtml(m){return `<a href="${esc(m.url)}" target="_blank" rel="noopen
 function alHtml(a){return `<div class="ac ${cls[a.city]||''}">${favBtn('a:'+a.title)}
     <span class="tag" style="background:var(--${cls[a.city]}-bg)">${esc(a.city)}</span>
     <div class="t">${esc(a.emoji)} ${esc(a.title)}</div><p>${esc(a.desc)}</p>
-    <div class="lk"><a href="${mapUrl(a.map||a.title)}" target="_blank" rel="noopener">地圖 ↗</a><a href="${esc(a.src)}" target="_blank" rel="noopener">介紹 ↗</a></div></div>`;}
+    <div class="lk"><a href="${mapUrl(a.map||a.title)}" target="_blank" rel="noopener">地圖 ↗</a><a href="${esc(a.src)}" target="_blank" rel="noopener">介紹 ↗</a>${shrBtn('a:'+a.title)}</div></div>`;}
 function preHtml(p){const n=p.saleEnd?Math.ceil((new Date(p.saleEnd+'T23:59:59+08:00')-Date.now())/864e5):null;
     return `<div class="pc">${favBtn('p:'+p.id)}<div class="row1"><div class="e">${esc(p.emoji)}</div><div><h4>${esc(p.title)}</h4><div class="meta">${esc(p.city)}・展期 <span style="white-space:nowrap">${esc(p.period)}</span></div></div></div>
     <div class="prices">${(p.prices||[]).map(x=>`<div class="price">${esc(x.label)}<b>$${esc(x.price)}</b></div>`).join('')}</div>
@@ -482,7 +510,7 @@ function preHtml(p){const n=p.saleEnd?Math.ceil((new Date(p.saleEnd+'T23:59:59+0
     <div class="sale">📍 ${esc(p.place)}<br><a href="${mapUrl(p.map||p.place)}" target="_blank" rel="noopener" style="color:var(--tea-d);margin-left:1.6em">在地圖上打開 ↗</a></div>
     ${p.kids?`<div class="sale">👶 ${esc(p.kids)}</div>`:''}
     <ul class="pts">${(p.points||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
-    <div class="buys">${(p.buy||[]).map(b=>`<a class="buybtn" href="${esc(b.url)}" target="_blank" rel="noopener">🎫 ${esc(b.name)} 買票 ↗</a>`).join('')}</div>
+    <div class="buys">${(p.buy||[]).map(b=>`<a class="buybtn" href="${esc(b.url)}" target="_blank" rel="noopener">🎫 ${esc(b.name)} 買票 ↗</a>`).join('')}${shrBtn('p:'+p.id)}</div>
     <div class="src">資料來源：<a href="${esc(p.src)}" target="_blank" rel="noopener">${esc(p.srcName)}</a></div></div>`;}
 function init(d){
   D=d;
@@ -522,6 +550,12 @@ function init(d){
   saveFav();
   render();
   renderFav(true);
+  goHash();
+}
+function goHash(){
+  const h=decodeURIComponent((location.hash||'').slice(1)); if(!h||h==='shops') return;
+  const el=document.getElementById(h); if(!el) return;
+  setTimeout(()=>{el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');},450);
 }
 
 /* ===== 收藏 ===== */
@@ -604,6 +638,74 @@ function renderFav(onLoad){
 }
 document.addEventListener('click',ev=>{const b=ev.target.closest('.fav[data-k]'); if(!b) return; ev.preventDefault(); ev.stopPropagation(); toggleFav(b.dataset.k,b);},true);
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&D) renderFav(false); });
+
+/* ===== 分享 ===== */
+const SITE='https://cathy23282328-blip.github.io/weekend/';
+function shareText(k){
+  if(k==='page') return `🎈 紅豆家・週末去哪玩\n高雄・台南・屏東 親子週末活動\n每週一更新，不用加群組就能看 😊\n\n👉 ${SITE}`;
+  let c=CUR[k]; if(!c) return null;
+  const d=c.d, L=[], add=(ic,v)=>{if(v) L.push(`${ic} ${String(v).replace(/\n/g,'\n　 ')}`);};
+  if(c.k==='s'){
+    L.push(`${d.emoji||'🍰'} ${d.name}`);
+    add('📍',[d.city,d.area].filter(Boolean).join('・')+(d.type?'｜'+d.type:''));
+    if(d.desc) L.push(d.desc);
+    add('💰',d.price); add('👶',d.kids);
+    add('🗺️',d.gmap||mapUrl(d.map||(d.name+' '+(d.area||d.city||''))));
+    add('📷',d.ig);
+    L.push('',`👉 更多南部好店：${SITE}#shops`);
+    return L.join('\n');
+  }
+  L.push(`${d.emoji||'📌'} ${d.title}`);
+  if(c.k==='a'){
+    add('📍',d.city); if(d.desc) L.push(d.desc);
+    add('🗺️',mapUrl(d.map||d.title)); add('🔗',d.src);
+  }else if(c.k==='p'){
+    add('🗓️','展期 '+d.period); add('📍',d.place); add('⏳',d.saleText);
+    (d.prices||[]).forEach(x=>L.push(`　・${x.label} $${x.price}`));
+    (d.buy||[]).forEach(b=>add('🎫',`${b.name}：${b.url}`));
+  }else if(c.k==='m'){
+    add('📅',d.date); add('📍',d.place); add('🔗',d.url);
+  }else{
+    add('📅',d.date); add('⏰',d.time); add('📍',d.place); add('💰',d.cost); add('👶',d.kids);
+    add('🗺️',mapUrl(d.map||d.place)); add('🔗',d.src);
+  }
+  L.push('',`👉 更多南部親子活動：${SITE}${(c.k==='e'||c.k==='x'||c.k==='tw')&&d.id?'#'+encodeURIComponent(d.id):''}`);
+  return L.join('\n');
+}
+let SH_TXT='';
+function ensureSheet(){
+  if(document.getElementById('sheet')) return;
+  document.body.insertAdjacentHTML('beforeend',`<div class="sh-mask" id="shMask"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-label="分享"><div class="grab"></div>
+    <h4>💌 分享給朋友</h4><div class="pv" id="shPv"></div>
+    <div class="acts">
+      <a class="act line" id="shLine" target="_blank" rel="noopener"><i>LINE</i>傳到 LINE</a>
+      <button class="act cp" id="shCopy"><i>📋</i>複製文字</button>
+      <button class="act more" id="shMore"><i>📤</i>其他 App</button>
+    </div>
+    <button class="close" id="shClose">關閉</button></div>`);
+  const close=()=>{document.getElementById('sheet').classList.remove('on');document.getElementById('shMask').classList.remove('on');};
+  document.getElementById('shMask').onclick=close; document.getElementById('shClose').onclick=close;
+  document.getElementById('shLine').onclick=()=>setTimeout(close,300);
+  document.getElementById('shCopy').onclick=async()=>{ if(await copyText(SH_TXT)){toast('複製好了，貼到 LINE 就可以 💚');close();} else toast('複製不了，長按上面的文字複製看看'); };
+  document.getElementById('shMore').onclick=async()=>{
+    if(navigator.share){ try{await navigator.share({text:SH_TXT});close();}catch(_){} }
+    else if(await copyText(SH_TXT)){toast('已經複製，貼到想分享的地方吧');close();}
+  };
+}
+async function copyText(t){
+  try{ if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true;} }catch(_){}
+  try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);const ok=document.execCommand('copy');ta.remove();return ok;}catch(_){return false;}
+}
+function openShare(k){
+  const t=shareText(k); if(!t){toast('這個活動的資料還在載入，等一下再試');return;}
+  ensureSheet(); SH_TXT=t;
+  document.getElementById('shPv').textContent=t;
+  document.getElementById('shLine').href='https://line.me/R/share?text='+encodeURIComponent(t);
+  requestAnimationFrame(()=>{document.getElementById('shMask').classList.add('on');document.getElementById('sheet').classList.add('on');});
+}
+document.addEventListener('click',ev=>{const b=ev.target.closest('.shr[data-s]'); if(!b) return; ev.preventDefault(); ev.stopPropagation(); openShare(b.dataset.s);},true);
 function syncChips(){
 document.querySelectorAll('#cityChips .chip').forEach(x=>x.classList.toggle('on',x.dataset.c===city));
   document.querySelectorAll('#optChips .chip').forEach(x=>x.classList.toggle('on',opts.has(x.dataset.o)));
@@ -612,7 +714,7 @@ document.querySelectorAll('#cityChips .chip').forEach(b=>b.onclick=()=>{city=b.d
 document.querySelectorAll('#optChips .chip').forEach(b=>b.onclick=()=>{const o=b.dataset.o;opts.has(o)?opts.delete(o):opts.add(o);syncChips();render();});
 
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(window._tt);window._tt=setTimeout(()=>el.classList.remove('on'),2200);}
-const BUILD='202611301030';
+const BUILD='202612131710';
 const LOADED=Date.now();
 async function checkNew(manual){
   const b=document.getElementById('reloadBtn'); if(manual) b.classList.add('spin');
@@ -800,6 +902,7 @@ function shopHtml(s){
   const gm=s.gmap||mapUrl(s.map||(s.name+' '+(s.area||s.city||'')));
   const lk=[`<a class="lkb gm" href="${esc(gm)}" target="_blank" rel="noopener">📍 Google 地圖</a>`];
   if(s.ig) lk.push(`<a class="lkb ig" href="${esc(s.ig)}" target="_blank" rel="noopener">📷 IG</a>`);
+  lk.push(shrBtn('s:'+s.id));
   return `<article class="shop ${c}">${favBtn('s:'+s.id)}
     <div class="top"><div class="emo">${esc(s.emoji||'🍰')}</div>
       <div><div class="tags">${tags.join('')}</div><h3>${esc(s.name)}</h3></div></div>
