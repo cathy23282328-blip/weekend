@@ -285,6 +285,21 @@ body:not(.shops) #shopView{display:none}
 .sheet .act.cp i{background:#fbe9dc}
 .sheet .act.more i{background:#efe8f3}
 .sheet .act:active i{transform:scale(.94)}
+.sheet .shot{background:var(--cream);border:1.5px dashed var(--line);border-radius:16px;padding:8px;max-height:44vh;overflow:auto;text-align:center;min-height:120px;display:grid;place-items:center}
+.sheet .shot img{width:100%;max-width:340px;border-radius:12px;display:block;margin:0 auto;box-shadow:0 2px 10px rgba(74,59,48,.12)}
+.sheet .shot .ld{color:var(--sub);font-size:13.5px}
+.sheet .shot .ld:before{content:"";display:block;width:26px;height:26px;margin:0 auto 8px;border-radius:50%;border:3px solid #eadfce;border-top-color:#c9a27e;animation:sp .8s linear infinite}
+.sheet .sub{font-size:12.5px;color:var(--sub);margin:8px 2px 0;text-align:center}
+.sheet details.tx{margin-top:6px;font-size:12.5px;color:var(--sub)}.sheet details.tx summary{cursor:pointer;text-align:center;list-style:none}
+.sheet details.tx .pv{margin-top:6px;max-height:22vh}
+.sheet .act.img i{background:#fde4dc;font-size:24px}
+.shotwrap{position:fixed;left:-9999px;top:0;width:380px;padding:16px 14px 14px;background:#f7f1e8;font-family:"Noto Sans TC",sans-serif;color:var(--ink);line-height:1.65}
+.shotwrap .sw-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 10px}
+.shotwrap .sw-h b{font-family:"Huninn","Noto Sans TC",sans-serif;font-weight:400;font-size:16px;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.shotwrap .sw-h span{background:var(--tea);color:#fff;border-radius:999px;padding:1px 9px;font-size:11px;white-space:nowrap}
+.shotwrap .card,.shotwrap .shop,.shotwrap .pc,.shotwrap .ac{margin:0 !important}
+.shotwrap .sw-f{margin:10px 4px 0;font-size:12.5px;color:var(--sub);text-align:center}
+.shotwrap .sw-f b{color:var(--tea-d);font-weight:500}
 .sheet .close{display:block;width:100%;margin-top:14px;border:0;border-radius:999px;background:var(--cream);color:var(--sub);padding:10px;font-size:14.5px;font-family:inherit;cursor:pointer}
 </style>
 </head>
@@ -677,20 +692,29 @@ function ensureSheet(){
   if(document.getElementById('sheet')) return;
   document.body.insertAdjacentHTML('beforeend',`<div class="sh-mask" id="shMask"></div>
   <div class="sheet" id="sheet" role="dialog" aria-label="分享"><div class="grab"></div>
-    <h4>💌 分享給朋友</h4><div class="pv" id="shPv"></div>
+    <h4>💌 分享給朋友</h4>
+    <div class="shot" id="shShot"></div>
+    <div class="sub" id="shSub">圖片會跟活動資訊和網址一起傳出去</div>
+    <details class="tx"><summary>看一起附上的文字 ▾</summary><div class="pv" id="shPv"></div></details>
     <div class="acts">
-      <a class="act line" id="shLine" target="_blank" rel="noopener"><i>LINE</i>傳到 LINE</a>
+      <button class="act img" id="shImg"><i>🖼️</i>傳圖片＋文字</button>
+      <a class="act line" id="shLine" target="_blank" rel="noopener"><i>LINE</i>只傳文字</a>
       <button class="act cp" id="shCopy"><i>📋</i>複製文字</button>
-      <button class="act more" id="shMore"><i>📤</i>其他 App</button>
     </div>
     <button class="close" id="shClose">關閉</button></div>`);
   const close=()=>{document.getElementById('sheet').classList.remove('on');document.getElementById('shMask').classList.remove('on');};
   document.getElementById('shMask').onclick=close; document.getElementById('shClose').onclick=close;
   document.getElementById('shLine').onclick=()=>setTimeout(close,300);
   document.getElementById('shCopy').onclick=async()=>{ if(await copyText(SH_TXT)){toast('複製好了，貼到 LINE 就可以 💚');close();} else toast('複製不了，長按上面的文字複製看看'); };
-  document.getElementById('shMore').onclick=async()=>{
-    if(navigator.share){ try{await navigator.share({text:SH_TXT});close();}catch(_){} }
-    else if(await copyText(SH_TXT)){toast('已經複製，貼到想分享的地方吧');close();}
+  document.getElementById('shImg').onclick=()=>{
+    if(!SH_FILE){toast(SH_BUSY?'圖片還在做，等一下下 🖼️':'圖片做不出來，先用「只傳文字」吧');return;}
+    copyText(SH_TXT);   // 先把文字也複製起來，萬一 App 只收圖片可以直接貼
+    if(navigator.canShare&&navigator.canShare({files:[SH_FILE]})){
+      navigator.share({files:[SH_FILE],text:SH_TXT}).then(()=>{close();toast('文字也複製好了，LINE 沒出現網址的話貼上就好 💚');}).catch(()=>{});
+    }else{
+      const a=document.createElement('a');a.href=URL.createObjectURL(SH_FILE);a.download=SH_FILE.name;document.body.appendChild(a);a.click();a.remove();
+      toast('圖片下載好了，文字也複製了 📋');
+    }
   };
 }
 async function copyText(t){
@@ -698,14 +722,46 @@ async function copyText(t){
   try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
     document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);const ok=document.execCommand('copy');ta.remove();return ok;}catch(_){return false;}
 }
-function openShare(k){
+let SH_FILE=null, SH_BUSY=false, SH_SEQ=0, MS_P=null;
+function loadMS(){
+  if(window.modernScreenshot) return Promise.resolve(window.modernScreenshot);
+  return MS_P||(MS_P=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='ms.js?v=470';sc.onload=()=>ok(window.modernScreenshot);sc.onerror=()=>{MS_P=null;no();};document.head.appendChild(sc);}));
+}
+async function makeShot(k,btn){
+  if(k==='page'){const r=await fetch('og-image.png');return new File([await r.blob()],'週末去哪玩.png',{type:'image/png'});}
+  const src=btn&&btn.closest('.card,.pc,.ac,.shop'); if(!src) return null;
+  const ms=await loadMS();
+  const wrap=document.createElement('div'); wrap.className='shotwrap';
+  const rough=document.querySelector('svg filter#rough'); if(rough) wrap.appendChild(rough.closest('svg').cloneNode(true));
+  const wk=(D&&D.week)||'';
+  wrap.insertAdjacentHTML('beforeend',`<div class="sw-h"><b>${typeof ico==='function'?ico('balloon'):''}紅豆家・週末去哪玩</b>${k.startsWith('s:')?'<span>南部好店</span>':(wk?`<span>${esc(wk)}</span>`:'')}</div>`);
+  const c=src.cloneNode(true); c.removeAttribute('id'); c.classList.remove('flash');
+  c.querySelectorAll('.fav,.shr,.btn,.lks,.lk,.buys,.info a,.sale a').forEach(x=>x.remove());
+  c.querySelectorAll('.info br+br').forEach(x=>x.remove());
+  wrap.appendChild(c);
+  wrap.insertAdjacentHTML('beforeend',`<div class="sw-f">更多南部親子活動 👉 <b>cathy23282328-blip.github.io/weekend</b></div>`);
+  document.body.appendChild(wrap);
+  try{
+    if(document.fonts&&document.fonts.ready) await document.fonts.ready;
+    const blob=await ms.domToBlob(wrap,{scale:2,backgroundColor:'#f7f1e8',type:'image/png'});
+    const name=((CUR[k]&&(CUR[k].d.title||CUR[k].d.name))||'活動').replace(/[\\/:*?"<>|]/g,'').slice(0,30)+'.png';
+    return new File([blob],name,{type:'image/png'});
+  }finally{wrap.remove();}
+}
+function openShare(k,btn){
   const t=shareText(k); if(!t){toast('這個活動的資料還在載入，等一下再試');return;}
-  ensureSheet(); SH_TXT=t;
+  ensureSheet(); SH_TXT=t; SH_FILE=null; SH_BUSY=true; const seq=++SH_SEQ;
+  const box=document.getElementById('shShot'); box.innerHTML='<div class="ld">正在幫妳截圖…</div>';
+  document.getElementById('shSub').textContent='圖片會跟活動資訊和網址一起傳出去';
+  makeShot(k,btn).then(f=>{ if(seq!==SH_SEQ) return; SH_BUSY=false; if(!f) throw 0; SH_FILE=f;
+      const u=URL.createObjectURL(f); box.innerHTML=`<img src="${u}" alt="活動截圖">`;
+    }).catch(()=>{ if(seq!==SH_SEQ) return; SH_BUSY=false; box.innerHTML='<div class="pv" style="border:0;max-height:none;text-align:left">'+esc(t)+'</div>';
+      document.getElementById('shSub').textContent='這次圖片做不出來，可以先傳文字 🙏'; });
   document.getElementById('shPv').textContent=t;
   document.getElementById('shLine').href='https://line.me/R/share?text='+encodeURIComponent(t);
   requestAnimationFrame(()=>{document.getElementById('shMask').classList.add('on');document.getElementById('sheet').classList.add('on');});
 }
-document.addEventListener('click',ev=>{const b=ev.target.closest('.shr[data-s]'); if(!b) return; ev.preventDefault(); ev.stopPropagation(); openShare(b.dataset.s);},true);
+document.addEventListener('click',ev=>{const b=ev.target.closest('.shr[data-s]'); if(!b) return; ev.preventDefault(); ev.stopPropagation(); openShare(b.dataset.s,b);},true);
 function syncChips(){
 document.querySelectorAll('#cityChips .chip').forEach(x=>x.classList.toggle('on',x.dataset.c===city));
   document.querySelectorAll('#optChips .chip').forEach(x=>x.classList.toggle('on',opts.has(x.dataset.o)));
@@ -714,7 +770,7 @@ document.querySelectorAll('#cityChips .chip').forEach(b=>b.onclick=()=>{city=b.d
 document.querySelectorAll('#optChips .chip').forEach(b=>b.onclick=()=>{const o=b.dataset.o;opts.has(o)?opts.delete(o):opts.add(o);syncChips();render();});
 
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(window._tt);window._tt=setTimeout(()=>el.classList.remove('on'),2200);}
-const BUILD='202612131710';
+const BUILD='202612131720';
 const LOADED=Date.now();
 async function checkNew(manual){
   const b=document.getElementById('reloadBtn'); if(manual) b.classList.add('spin');
