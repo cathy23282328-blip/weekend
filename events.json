@@ -998,21 +998,6 @@
   },
   {
    "city": "高雄",
-   "title": "駁二週末市集",
-   "date": "12/19（六）– 12/20（日）",
-   "place": "駁二藝術特區",
-   "url": "https://cpok.tw/74814",
-   "note": "出發前確認"
-  },
-  {
-   "city": "高雄",
-   "title": "草衙極光星願村",
-   "date": "即日起 – 2027/1/3",
-   "place": "SKM Park 草衙",
-   "url": "https://cpok.tw/74814"
-  },
-  {
-   "city": "高雄",
    "title": "建業新村白色聖誕樹",
    "date": "即日起 – 2027/2/28",
    "place": "左營建業新村",
@@ -1032,6 +1017,28 @@
    "place": "玉竹、南華商圈",
    "url": "https://www.businessweekly.com.tw/style/blog/3023609",
    "note": "晚上逛"
+  },
+  {
+   "city": "高雄",
+   "title": "草衙極光星願村",
+   "date": "即日起 – 2027/1/3",
+   "place": "SKM Park 草衙",
+   "url": "https://www.skmpark.com/ArticleContent/IPages?LangCode=zhtw&RelUUID=c67ed950-7e52-46ac-bf33-241d77834fa5&MenuUUID=6ff6ae65-3fa3-4e3a-a11e-bf43fcb349ae&ClassUUID=6526147d-e32b-4cd2-9723-1582ff61b402&FW=act"
+  },
+  {
+   "city": "高雄",
+   "title": "駁二週末市集",
+   "date": "即日起 – 12/27",
+   "place": "駁二藝術特區",
+   "url": "https://pier2.org/activity/info/1937/"
+  },
+  {
+   "city": "高雄",
+   "title": "熱雪天堂兒童滑雪樂園",
+   "date": "即日起",
+   "place": "科工館",
+   "url": "https://wekengo.tw/event/ltdiGA/re-xue-tian-tang-er-tong-hua-xue-le-yuan-30-te-zhan",
+   "note": "需購票"
   },
   {
    "city": "台南",
@@ -1058,12 +1065,67 @@
    "note": "晚上燈光秀"
   },
   {
+   "city": "台南",
+   "title": "小人類淺草聖誕村",
+   "date": "即日起 – 12/27",
+   "place": "西市場",
+   "url": "https://www.tainanoutlook.com/activities/1637098169",
+   "note": "週末有市集"
+  },
+  {
+   "city": "台南",
+   "title": "南科耶誕馬戲城",
+   "date": "即日起 – 2027/1/31",
+   "place": "南科管理局",
+   "url": "https://www.tainanoutlook.com/activities/193182778",
+   "note": "晚上燈飾"
+  },
+  {
+   "city": "台南",
+   "title": "芥末熊冬日之旅",
+   "date": "即日起 – 2027/2/28",
+   "place": "三井 Outlet 台南",
+   "url": "https://www.tainanoutlook.com/activities/1530234706",
+   "note": "週末雪花秀"
+  },
+  {
+   "city": "台南",
+   "title": "頑皮世界奇幻 Zoo 解謎",
+   "date": "即日起 – 2027/1/31",
+   "place": "頑皮世界",
+   "url": "https://www.tainanoutlook.com/activities/1341444238",
+   "note": "需購票"
+  },
+  {
    "city": "屏東",
    "title": "屏東公園聖誕拍貼機",
    "date": "即日起 – 2027/1/3",
    "place": "屏東公園青少年中心",
    "url": "https://supertaste.tvbs.com.tw/pack/361931",
    "note": "免費限量"
+  },
+  {
+   "city": "屏東",
+   "title": "大鵬灣暖冬派對",
+   "date": "即日起 – 12/20",
+   "place": "大鵬灣",
+   "url": "https://wekengo.tw/event/mNPAx3/2026-da-peng-wan-nuan-dong-pai-dui",
+   "note": "最後一週末"
+  },
+  {
+   "city": "屏東",
+   "title": "紙風車阿猴落地掃",
+   "date": "即日起 – 12/27",
+   "place": "鹽埔國中",
+   "url": "https://wekengo.tw/event/OvW3JL/mian-piao-ru-chang-zhi-feng-che-a-hou-luo-di-sao-hu-wai-zhan",
+   "note": "場次請確認"
+  },
+  {
+   "city": "屏東",
+   "title": "時光禮物月台特展",
+   "date": "即日起 – 2027/1/10",
+   "place": "屏東演武場",
+   "url": "https://wekengo.tw/event/SNRuIs/ping-dong-yan-wu-chang-ping-cang-xin-shi-guang-li-wu-yue-tai"
   }
  ]
 }
