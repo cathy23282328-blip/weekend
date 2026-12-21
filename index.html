@@ -301,6 +301,16 @@ body:not(.shops) #shopView{display:none}
 .shotwrap .sw-f{margin:10px 4px 0;font-size:12.5px;color:var(--sub);text-align:center}
 .shotwrap .sw-f b{color:var(--tea-d);font-weight:500}
 .sheet .close{display:block;width:100%;margin-top:14px;border:0;border-radius:999px;background:var(--cream);color:var(--sub);padding:10px;font-size:14.5px;font-family:inherit;cursor:pointer}
+/* 更新通知 */
+.nw-mask{position:fixed;inset:0;background:rgba(74,59,48,.38);z-index:60;display:grid;place-items:center;padding:20px;opacity:0;transition:opacity .25s}
+.nw-mask.on{opacity:1}
+.nw{background:var(--paper);border-radius:24px;padding:20px 20px 16px;max-width:380px;width:100%;box-shadow:0 10px 30px rgba(74,59,48,.25);transform:translateY(12px);transition:transform .25s;max-height:80vh;overflow:auto}
+.nw-mask.on .nw{transform:none}
+.nw h4{margin:0 0 4px;font-family:"Huninn","Noto Sans TC",sans-serif;font-size:19px}
+.nw .nw-d{font-size:12.5px;color:var(--sub);margin-bottom:10px}
+.nw ul{margin:0;padding:0;list-style:none}
+.nw li{background:var(--cream);border-radius:14px;padding:9px 12px;margin:0 0 8px;font-size:14.5px;line-height:1.55}
+.nw .nw-ok{display:block;width:100%;margin-top:6px;border:0;border-radius:999px;background:var(--tea);color:#fff;padding:11px;font-size:15px;font-family:inherit;cursor:pointer}
 </style>
 </head>
 <body>
@@ -442,7 +452,7 @@ body:not(.shops) #shopView{display:none}
       <path d="M4 22 Q30 6 60 18 T116 14" stroke="#c9a27e" stroke-width="1.5" fill="none" stroke-dasharray="3 5" stroke-linecap="round"/>
       <circle cx="116" cy="14" r="4" fill="#e9967a"/>
     </svg>
-    每週一早上自動更新 ・ 活動時間可能臨時異動，出發前請點「資料來源」再確認一次喔
+    每週一更新、週五再補充 ・ 活動時間可能臨時異動，出發前請點「資料來源」再確認一次喔
   </div>
 </div>
 
@@ -566,6 +576,24 @@ function init(d){
   render();
   renderFav(true);
   goHash();
+  showNews(d);
+}
+/* ===== 更新通知：每次更新後，每個人第一次打開時跳一次 ===== */
+const NKEY='weekend-news-seen';
+function showNews(d){
+  const n=d.news; if(!n||!n.id||!(n.items||[]).length) return;
+  let seen=null; try{seen=localStorage.getItem(NKEY);}catch(_){}
+  if(seen===n.id) return;
+  const mark=()=>{try{localStorage.setItem(NKEY,n.id);}catch(_){}};
+  document.body.insertAdjacentHTML('beforeend',`<div class="nw-mask" id="nwMask"><div class="nw" role="dialog" aria-label="這次更新">
+    <h4>${esc(n.title||'🔔 這次更新了什麼')}</h4>${n.date?`<div class="nw-d">${esc(n.date)}</div>`:''}
+    <ul>${n.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+    <button class="nw-ok" id="nwOk">知道了 🌿</button></div></div>`);
+  const m=document.getElementById('nwMask');
+  const close=()=>{mark();m.classList.remove('on');setTimeout(()=>m.remove(),250);};
+  document.getElementById('nwOk').onclick=close;
+  m.onclick=e=>{if(e.target===m)close();};
+  setTimeout(()=>m.classList.add('on'),500);
 }
 function goHash(){
   const h=decodeURIComponent((location.hash||'').slice(1)); if(!h||h==='shops') return;
@@ -770,7 +798,7 @@ document.querySelectorAll('#cityChips .chip').forEach(b=>b.onclick=()=>{city=b.d
 document.querySelectorAll('#optChips .chip').forEach(b=>b.onclick=()=>{const o=b.dataset.o;opts.has(o)?opts.delete(o):opts.add(o);syncChips();render();});
 
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(window._tt);window._tt=setTimeout(()=>el.classList.remove('on'),2200);}
-const BUILD='202612131720';
+const BUILD='202612211100';
 const LOADED=Date.now();
 async function checkNew(manual){
   const b=document.getElementById('reloadBtn'); if(manual) b.classList.add('spin');
