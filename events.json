@@ -2,16 +2,15 @@
  "week": "12/26（六）– 12/27（日）",
  "sat": "2026-12-26",
  "sun": "2026-12-27",
- "updated": "2026/12/23",
+ "updated": "2026/12/25",
  "news": {
-  "id": "2026-12-23",
-  "title": "🔔 這次補充了什麼",
-  "date": "12/23（三）補充",
+  "id": "2026-12-25-fri",
+  "title": "🔔 週五補充了什麼",
+  "date": "12/25（五）補充",
   "items": [
-   "🐯 壽山動物園戴虎耳免費",
-   "🎬 黃埔新村週六露天電影",
-   "🎄 駁二野森聖誕祭",
-   "➕ 再補 10 個高雄活動"
+   "➕ 台南新增 2 個活動",
+   "🏮 龍崎光節6歲以下免費",
+   "✅ 查過週末沒有取消改期"
   ]
  },
  "note": "聖誕連假，好玩的太多了！\n☀️ 白天：壽山戴虎耳免費\n　　　　台南森之市\n🌙 傍晚：黃埔新村看電影\n　　　　屏東公園泡泡秀",
@@ -1063,25 +1062,9 @@
   },
   {
    "city": "高雄",
-   "title": "邊緣人市集・怪奇童話",
-   "date": "12/25 – 12/27",
-   "place": "駁二大勇區",
-   "url": "https://www.instagram.com/kaohsiung.bravo/",
-   "note": "出發前確認"
-  },
-  {
-   "city": "高雄",
    "title": "聖誕列車蓬萊站",
    "date": "12/25 – 12/27",
    "place": "駁二蓬萊區",
-   "url": "https://www.instagram.com/kaohsiung.bravo/",
-   "note": "出發前確認"
-  },
-  {
-   "city": "高雄",
-   "title": "銀海柒庫港倉派對市集",
-   "date": "12/25 – 12/27",
-   "place": "大港倉棧柒庫",
    "url": "https://www.instagram.com/kaohsiung.bravo/",
    "note": "出發前確認"
   },
@@ -1132,6 +1115,22 @@
    "place": "神農街",
    "url": "https://www.tainanoutlook.com/activities/972126582",
    "note": "最後一週"
+  },
+  {
+   "city": "台南",
+   "title": "龍崎光節空山祭",
+   "date": "即日起 – 2027/2/14",
+   "place": "龍崎虎形山公園",
+   "url": "https://www.businessweekly.com.tw/style/blog/3023764",
+   "note": "6歲以下免費"
+  },
+  {
+   "city": "台南",
+   "title": "走馬瀨聖誕魔術秀",
+   "date": "12/26（六）",
+   "place": "走馬瀨農場",
+   "url": "https://n.yam.com/Article/20261221846263",
+   "note": "13:30 起"
   },
   {
    "city": "屏東",
