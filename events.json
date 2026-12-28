@@ -1,22 +1,23 @@
 {
- "week": "12/26（六）– 12/27（日）",
- "sat": "2026-12-26",
- "sun": "2026-12-27",
- "updated": "2026/12/25",
+ "week": "1/2（六）– 1/3（日）",
+ "sat": "2027-01-02",
+ "sun": "2027-01-03",
+ "updated": "2026/12/28",
  "news": {
-  "id": "2026-12-25-fri",
-  "title": "🔔 週五補充了什麼",
-  "date": "12/25（五）補充",
+  "id": "2026-12-28-mon",
+  "title": "🔔 這週更新了什麼",
+  "date": "12/28（一）更新",
   "items": [
-   "➕ 台南新增 2 個活動",
-   "🏮 龍崎光節6歲以下免費",
-   "✅ 查過週末沒有取消改期"
+   "📅 1/2–3 週末活動換新了",
+   "🎄 聖誕燈飾 1/3 最後一天",
+   "🦖 駁二恐龍展 12/31 開展",
+   "🏺 法老展延到 3/1"
   ]
  },
- "note": "聖誕連假，好玩的太多了！\n☀️ 白天：壽山戴虎耳免費\n　　　　台南森之市\n🌙 傍晚：黃埔新村看電影\n　　　　屏東公園泡泡秀",
+ "note": "元旦連假，聖誕燈最後週末\n☀️ 白天：衛武營野餐市集\n　　　　德元埤荷蘭村\n🌙 傍晚：屏東公園泡泡秀\n　　　　龍崎竹林光節",
  "picks": [
-  "kh-zoo",
-  "tn-heyue",
+  "kh-goldweek",
+  "tn-light",
   "pt-xmas"
  ],
  "events": [
@@ -24,10 +25,10 @@
    "id": "kh-goldweek",
    "city": "高雄",
    "emoji": "🎄",
-   "title": "中央公園聖誕黃金周",
-   "hot": "最後兩天",
-   "date": "12/19（六）– 12/27（日）",
-   "time": "燈飾 17:30–24:00\n週末市集 14:30–21:30",
+   "title": "中央公園聖誕燈飾",
+   "hot": "最後週末",
+   "date": "即日起 – 2027/1/3",
+   "time": "燈飾 17:30–24:00\n飄雪秀每 30 分鐘一場",
    "place": "高雄中央公園（前金區中山一路11號）",
    "map": "高雄中央公園",
    "cost": "免費",
@@ -36,13 +37,12 @@
    "kids": "全年齡，推嬰兒車也OK",
    "points": [
     "26公尺星光之冠聖誕樹",
-    "每 30 分鐘飄雪燈光秀",
-    "週末黃金周市集",
-    "免費入場"
+    "飄雪泡泡燈光秀",
+    "8 組主題燈飾"
    ],
-   "tip": "12/27 是最後一天\n捷運中央公園站就到",
-   "src": "https://www.nownews.com/news/6901696",
-   "srcName": "NOWnews",
+   "tip": "1/3 是最後一天\n捷運中央公園站就到",
+   "src": "https://khh.tainanoutlook.com/events/d55fff4b3ee5",
+   "srcName": "高雄活動大集合",
    "days": [
     "sat",
     "sun"
@@ -50,98 +50,14 @@
    "signup": false
   },
   {
-   "id": "kh-zoo",
-   "city": "高雄",
-   "emoji": "🐯",
-   "title": "壽山動物園虎裝免費",
-   "hot": "連假限定",
-   "date": "12/25（五）– 12/27（日）",
-   "time": "09:00–17:00（16:30 停止入園）\n小老虎只有上午看得到",
-   "place": "壽山動物園（鼓山區萬壽路350號）",
-   "map": "壽山動物園",
-   "cost": "戴虎耳等老虎裝扮免費（原價全票 40 元）",
-   "free": true,
-   "night": false,
-   "signup": false,
-   "days": [
-    "sat",
-    "sun"
-   ],
-   "kids": "全年齡，推嬰兒車也OK",
-   "points": [
-    "戴虎耳就能免費入園",
-    "剛滿 1 歲的小老虎",
-    "小虎成長照片展",
-    "小虎拍貼機"
-   ],
-   "tip": "要免費的人都要裝扮\n虎紋衣服、臉彩也可以",
-   "src": "https://n.yam.com/Article/20261221442430",
-   "srcName": "蕃新聞"
-  },
-  {
-   "id": "kh-huangpu",
-   "city": "高雄",
-   "emoji": "🎭",
-   "title": "黃埔新村聖誕電影",
-   "hot": "只有週六",
-   "date": "12/25（五）– 12/26（六）",
-   "time": "傍晚到 22:00\n開演時間請看園區公告",
-   "place": "黃埔新村中軸草地（鳳山區）",
-   "map": "黃埔新村",
-   "cost": "免費",
-   "free": true,
-   "night": true,
-   "signup": false,
-   "days": [
-    "sat"
-   ],
-   "kids": "全年齡",
-   "points": [
-    "草地上看露天電影",
-    "聖誕樹亮燈",
-    "捷運大東站走路到"
-   ],
-   "tip": "帶野餐墊最舒服\n出發前請先確認片單",
-   "src": "https://n.yam.com/Article/20261221442430",
-   "srcName": "蕃新聞"
-  },
-  {
-   "id": "kh-pier2",
-   "city": "高雄",
-   "emoji": "🛍️",
-   "title": "駁二野森聖誕祭",
-   "hot": "連假限定",
-   "date": "12/25（五）– 12/27（日）",
-   "time": "14:00–20:00\n週末 17:00 起街頭表演",
-   "place": "駁二大義區紅磚廊道（鹽埕區）",
-   "map": "駁二藝術特區 大義區",
-   "cost": "免費",
-   "free": true,
-   "night": true,
-   "signup": false,
-   "days": [
-    "sat",
-    "sun"
-   ],
-   "kids": "全年齡",
-   "points": [
-    "聖誕主題市集",
-    "週末傍晚街頭表演",
-    "旁邊就是鐵道館小火車"
-   ],
-   "tip": "搭輕軌到駁二大義站\n駁二還有其他聖誕市集",
-   "src": "https://n.yam.com/Article/20261221442430",
-   "srcName": "蕃新聞"
-  },
-  {
    "id": "kh-kmc",
    "city": "高雄",
    "emoji": "🎄",
-   "title": "高流聖誕趴市集",
-   "hot": "最後三天",
-   "date": "12/25（五）– 12/27（日）",
-   "time": "市集 16:00–21:00\n聖誕樹 17:30–22:30",
-   "place": "高雄流行音樂中心（鹽埕區真愛路1號）",
+   "title": "高流粉勾聖誕樹",
+   "hot": "最後週末",
+   "date": "即日起 – 2027/1/3",
+   "time": "17:30–23:00\n每 30 分鐘燈光秀",
+   "place": "高雄流行音樂中心 鯨魚堤岸（鹽埕區真愛路1號）",
    "map": "高雄流行音樂中心",
    "cost": "免費",
    "free": true,
@@ -149,13 +65,12 @@
    "kids": "全年齡",
    "points": [
     "17公尺粉勾聖誕樹",
-    "每 30 分鐘燈光秀",
-    "麋鹿帳篷聖誕市集",
+    "3 分鐘燈光音樂秀",
     "旋轉木馬拍照裝置"
    ],
-   "tip": "搭輕軌到光榮碼頭站\n傍晚來可以看夕陽",
-   "src": "https://www.nownews.com/news/6892009",
-   "srcName": "NOWnews",
+   "tip": "市集已結束，只剩燈飾\n搭輕軌到光榮碼頭站",
+   "src": "https://khh.tainanoutlook.com/events/d934d860467f",
+   "srcName": "高雄活動大集合",
    "days": [
     "sat",
     "sun"
@@ -166,24 +81,52 @@
    "id": "kh-wwy",
    "city": "高雄",
    "emoji": "🛍️",
-   "title": "衛武營聖誕市集",
-   "hot": "最後三天",
-   "date": "12/25（五）– 12/27（日）",
-   "time": "市集 15:00–20:00\n聖誕樹 17:30–24:00",
-   "place": "衛武營北廣場（鳳山區三多一路1號）",
+   "title": "衛武營元旦新年市集",
+   "hot": "連假限定",
+   "date": "1/1（五）– 1/3（日）",
+   "time": "15:00–20:30",
+   "place": "衛武營 榕樹廣場南側（鳳山區三多一路1號）",
    "map": "衛武營國家藝術文化中心",
-   "cost": "免費入場",
+   "cost": "自由入場，消費另計",
    "free": true,
    "night": true,
    "kids": "全年齡，推嬰兒車也OK",
    "points": [
-    "「冬日聖誕夢」主題週",
-    "300 個以上品牌攤位",
-    "晚上聖誕樹點燈"
+    "帶野餐墊草地野餐",
+    "桌遊租借",
+    "氣球、扯鈴街頭表演"
    ],
-   "tip": "捷運衛武營站 6 號出口\n草地大，孩子好跑跳",
-   "src": "https://supertaste.tvbs.com.tw/pack/363017",
-   "srcName": "食尚玩家",
+   "tip": "帶野餐墊來\n消費滿額送限量小卡",
+   "src": "https://khh.tainanoutlook.com/events/106ce92fc8d4",
+   "srcName": "高雄活動大集合",
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "signup": false
+  },
+  {
+   "id": "kh-pier2",
+   "city": "高雄",
+   "emoji": "🛍️",
+   "title": "駁二弗金森市集",
+   "hot": "連假限定",
+   "date": "1/1（五）– 1/3（日）",
+   "time": "14:00–20:00",
+   "place": "駁二 蓬萊區戶外廣場（鹽埕區大勇路1號）",
+   "map": "駁二藝術特區 蓬萊倉庫",
+   "cost": "自由入場，消費另計",
+   "free": true,
+   "night": true,
+   "kids": "全年齡",
+   "points": [
+    "文創手作攤位",
+    "餐車美食",
+    "週末街頭表演"
+   ],
+   "tip": "走路就到哈瑪星鐵道館\n可以順便看小火車",
+   "src": "https://khh.tainanoutlook.com/events/604e77d10f44",
+   "srcName": "高雄活動大集合",
    "days": [
     "sat",
     "sun"
@@ -215,87 +158,115 @@
     "sat",
     "sun"
    ],
-   "signup": false
-  },
-  {
-   "id": "tn-mori",
-   "city": "台南",
-   "emoji": "🛍️",
-   "title": "森之市森誕小村",
-   "hot": "12/24–27 限定",
-   "date": "12/24（四）– 12/27（日）",
-   "time": "14:00–20:00",
-   "place": "水交社文化園區 戶外園區（南區興中街118號）",
-   "map": "水交社文化園區",
-   "cost": "免費入場",
-   "free": true,
-   "night": true,
-   "kids": "全年齡",
-   "points": [
-    "300 組以上品牌",
-    "老屋聚落配聖誕燈飾",
-    "插畫選物、甜點料理"
-   ],
-   "tip": "白天逛市集\n傍晚看燈最漂亮",
-   "src": "https://www.tainanoutlook.com/activities/2029690906",
-   "srcName": "台南好玩",
-   "days": [
-    "sat",
-    "sun"
-   ],
-   "signup": false
-  },
-  {
-   "id": "tn-heyue",
-   "city": "台南",
-   "emoji": "🛍️",
-   "title": "河樂趴兔聖誕市集",
-   "date": "12/25（五）– 12/27（日）",
-   "time": "15:00–21:00",
-   "place": "河樂廣場（中西區中正路343-20號）",
-   "map": "河樂廣場",
-   "cost": "免費入場",
-   "free": true,
-   "night": true,
    "signup": false,
+   "hot": "最後週末"
+  },
+  {
+   "id": "kh-eda",
+   "city": "高雄",
+   "emoji": "🛝",
+   "title": "義大遊樂世界新年價",
+   "hot": "連假限定",
+   "date": "1/1（五）– 1/3（日）",
+   "time": "09:00–17:30\n15:30 後停止售票",
+   "place": "義大遊樂世界（大樹區學城路一段10號）",
+   "map": "義大遊樂世界",
+   "cost": "優惠價 699 元，符合條件 588 元",
+   "free": false,
+   "night": false,
+   "kids": "3 歲以上，設施看身高",
+   "points": [
+    "連假入園優惠價",
+    "身分證有 3、4、7、9",
+    "可享 588 元"
+   ],
+   "tip": "購票入園都要帶證件\n12 歲以下要大人陪",
+   "src": "https://www.edathemepark.com.tw/News/1605",
+   "srcName": "義大遊樂世界",
    "days": [
     "sat",
     "sun"
    ],
-   "kids": "全年齡",
-   "points": [
-    "兔兔黑貓主題市集",
-    "玩具、點心、餐車",
-    "15公尺滿穗聖誕樹"
-   ],
-   "tip": "旁邊就是中正商圈\n17:30 後聖誕樹亮燈",
-   "src": "https://www.tainanoutlook.com/activities/586185614",
-   "srcName": "台南好玩",
-   "hot": "最後三天"
+   "signup": false
   },
   {
-   "id": "tn-erkong",
+   "id": "tn-light",
    "city": "台南",
    "emoji": "🎄",
-   "title": "二空新村光影市集",
-   "hot": "最後三天",
-   "date": "12/25（五）– 12/27（日）",
-   "time": "14:00–20:00",
-   "place": "二空新村（仁德區保仁路20號）",
-   "map": "二空新村",
+   "title": "台南聖誕燈節",
+   "hot": "最後週末",
+   "date": "即日起 – 2027/1/3",
+   "time": "每天 17:30–22:30 亮燈",
+   "place": "中西區河樂廣場、新營文化中心（中西區中正路與民生路口）",
+   "map": "河樂廣場",
    "cost": "免費",
    "free": true,
    "night": true,
+   "kids": "全年齡，推嬰兒車也OK",
+   "points": [
+    "可走進去的主樹「滿穗」",
+    "新營科技光影樹",
+    "AR 互動拍照"
+   ],
+   "tip": "1/3 是最後一天\n兩個燈區可以挑近的去",
+   "src": "https://newtalk.tw/news/view/2026-12-21/1078073",
+   "srcName": "新頭殼",
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "signup": false
+  },
+  {
+   "id": "tn-longci",
+   "city": "台南",
+   "emoji": "🏮",
+   "title": "龍崎光節空山祭",
+   "date": "即日起 – 2027/2/14（週四至日）",
+   "time": "18:00–22:00\n21:00 最後入場",
+   "place": "龍崎虎形山公園（龍崎區）",
+   "map": "龍崎虎形山公園",
+   "cost": "單日票 100 元，6 歲以下免費",
+   "free": false,
+   "night": true,
+   "kids": "全年齡，山路帶背巾較方便",
+   "points": [
+    "竹林裡的光影作品",
+    "沿山路走六幕劇場",
+    "惡地地形夜景"
+   ],
+   "tip": "車停文衡殿停車場\n轉搭免費接駁車上山",
+   "src": "https://www.opentix.life/event/2119633545334366208",
+   "srcName": "OPENTIX",
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "signup": false
+  },
+  {
+   "id": "tn-deyuan",
+   "city": "台南",
+   "emoji": "⛺",
+   "title": "德元埤荷蘭村迎新",
+   "hot": "連假限定",
+   "date": "1/2（六）– 1/3（日）",
+   "time": "市集 1/2 13–20 點、1/3 13–18 點\n1/2 營火 20:00–21:30",
+   "place": "德元埤荷蘭村（柳營區）",
+   "map": "德元埤荷蘭村",
+   "cost": "市集、營火免費",
+   "free": true,
+   "night": true,
    "kids": "全年齡",
    "points": [
-    "眷村牆面光雕秀",
-    "聖誕老公公氣偶",
-    "薑餅屋拍照牆",
-    "DIY 手作攤位"
+    "草地野營氛圍",
+    "植物拓印手作",
+    "週六晚上營火",
+    "荷蘭風車拍照"
    ],
-   "tip": "資訊來自部落客整理\n出發前請先確認",
-   "src": "https://tainanroam.com/christmas/",
-   "srcName": "慢遊台南",
+   "tip": "辦桌要另外報名付費\n活動細節出發前請先確認",
+   "src": "https://www.tainanoutlook.com/activities/deyuanbihollandvillage",
+   "srcName": "台南意向",
    "days": [
     "sat",
     "sun"
@@ -327,7 +298,8 @@
     "sat",
     "sun"
    ],
-   "signup": false
+   "signup": false,
+   "hot": "最後週末"
   },
   {
    "id": "tn-tsmall",
@@ -354,7 +326,8 @@
     "sat",
     "sun"
    ],
-   "signup": false
+   "signup": false,
+   "hot": "最後週末"
   },
   {
    "id": "pt-xmas",
@@ -376,69 +349,14 @@
     "週末聖誕遊行派對",
     "免費聖誕拍貼機"
    ],
-   "tip": "18:00 前到\n先看第一場泡泡秀",
+   "tip": "1/3 是最後一天\n18:00 前到先看泡泡秀",
    "src": "https://www.amazing-pingtung.com/ptcm",
    "srcName": "屏東聖誕節官網",
    "days": [
     "sat",
     "sun"
-   ]
-  },
-  {
-   "id": "pt-market",
-   "city": "屏東",
-   "emoji": "🛍️",
-   "title": "屏花漾聖誕市集",
-   "hot": "最後三天",
-   "date": "12/25（五）– 12/27（日）",
-   "time": "16:00–21:00",
-   "place": "萬倉街旁臺鐵橋下廊道（屏東市）",
-   "map": "屏東市萬倉街",
-   "cost": "免費入場，打卡可免費 DIY",
-   "free": true,
-   "night": true,
-   "kids": "全年齡",
-   "points": [
-    "近百攤花藝手作美食",
-    "打卡免費 DIY 手作",
-    "街頭藝人輪番表演",
-    "Bingo 闖關換折價券"
    ],
-   "tip": "離屏東公園不遠\n逛完再去看泡泡秀",
-   "src": "https://woman.udn.com/woman/story/123162/9949226",
-   "srcName": "udn 女子漾",
-   "days": [
-    "sat",
-    "sun"
-   ],
-   "signup": false
-  },
-  {
-   "id": "pt-cifeng",
-   "city": "屏東",
-   "emoji": "🏮",
-   "title": "慈鳳宮周邊燈區",
-   "date": "12/18 – 2027/3/1（每天）",
-   "time": "亮燈 17:30–22:00",
-   "place": "屏東慈鳳宮周邊（民族路、中山路一帶）",
-   "map": "屏東慈鳳宮",
-   "cost": "免費",
-   "free": true,
-   "night": true,
-   "kids": "全年齡",
-   "points": [
-    "5 個主題燈區",
-    "金色大道好拍照",
-    "走路就到屏東公園"
-   ],
-   "tip": "可跟屏東公園燈區\n排同一晚逛",
-   "src": "https://smiletaiwan.cw.com.tw/article/9585",
-   "srcName": "微笑台灣",
-   "days": [
-    "sat",
-    "sun"
-   ],
-   "signup": false
+   "hot": "最後週末"
   },
   {
    "id": "pt-wandan",
@@ -465,7 +383,8 @@
    "days": [
     "sat",
     "sun"
-   ]
+   ],
+   "hot": "最後週末"
   }
  ],
  "always": [
@@ -504,34 +423,6 @@
  ],
  "national": [
   {
-   "id": "n-xmas",
-   "city": "新北",
-   "emoji": "🎄",
-   "title": "新北歡樂耶誕城",
-   "date": "11/13 – 12/27",
-   "time": "亮燈 17:30–24:00\n主燈秀整點、半點各一場",
-   "place": "板橋車站周邊（市民廣場、萬坪公園）",
-   "map": "新北市民廣場",
-   "cost": "免費",
-   "free": true,
-   "night": true,
-   "signup": false,
-   "days": [
-    "sat",
-    "sun"
-   ],
-   "kids": "全年齡",
-   "points": [
-    "卡娜赫拉小動物主燈",
-    "粉紅夢幻輪拍照",
-    "耶誕行旅樂園"
-   ],
-   "tip": "搭高鐵到板橋站\n出站就是燈區",
-   "src": "https://news.tvbs.com.tw/life/4065078",
-   "srcName": "TVBS 新聞",
-   "hot": "最後兩天"
-  },
-  {
    "id": "n-taichung",
    "city": "台中",
    "emoji": "🎄",
@@ -557,7 +448,8 @@
     "sat",
     "sun"
    ],
-   "signup": false
+   "signup": false,
+   "hot": "最後週末"
   },
   {
    "id": "n-miaoli",
@@ -585,6 +477,33 @@
     "sun"
    ],
    "signup": false
+  },
+  {
+   "id": "n-changhua",
+   "city": "彰化",
+   "emoji": "🏮",
+   "title": "月影燈季 miffy",
+   "date": "即日起 – 2027/2/28",
+   "time": "17:30–22:00\n燈光秀 18:00–21:30 每半小時",
+   "place": "八卦山大佛風景區（彰化市卦山路）",
+   "map": "八卦山大佛風景區",
+   "cost": "免費入園",
+   "free": true,
+   "night": true,
+   "signup": false,
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "kids": "全年齡，愛米飛兔",
+   "points": [
+    "miffy 雲朵旅行主題",
+    "每半小時燈光秀",
+    "假日旋轉木馬"
+   ],
+   "tip": "山上車位少\n建議停山下再走上去",
+   "src": "https://2027moonlight.chcg.gov.tw/",
+   "srcName": "月影燈季官網"
   }
  ],
  "exhibits": [
@@ -618,6 +537,36 @@
    "tip": "高雄開車約 2 小時\n住一晚泡湯看燈最輕鬆",
    "src": "https://supertaste.tvbs.com.tw/travel/362226",
    "srcName": "食尚玩家"
+  },
+  {
+   "id": "x-dino",
+   "city": "高雄",
+   "emoji": "🦖",
+   "title": "侏羅紀恐龍奇遇記",
+   "hot": "12/31 新開幕",
+   "date": "12/31 – 2027/3/1",
+   "start": "2026-12-31",
+   "end": "2027-03-01",
+   "time": "10:00–17:00，1/4、1/11、1/18 等日休展",
+   "place": "駁二 P2 倉庫（鹽埕區大勇路1號）",
+   "map": "駁二藝術特區",
+   "cost": "單人票 480、優惠票 450，未滿 3 歲免費",
+   "free": false,
+   "night": false,
+   "signup": false,
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "kids": "全年齡，暴龍區 4 歲以上",
+   "points": [
+    "13公尺巨型暴龍",
+    "123木頭龍互動遊戲",
+    "迅猛龍爭食秀"
+   ],
+   "tip": "不能推嬰兒車進場\n帶背巾比較方便",
+   "src": "https://www.funliday.com/posts/jurassic-dinosaur-exhibition/",
+   "srcName": "Funliday"
   },
   {
    "id": "x-pixar",
@@ -711,9 +660,9 @@
    "city": "台南",
    "emoji": "🏺",
    "title": "埃及之王：法老",
-   "date": "1/29 – 2027/1/10",
+   "date": "1/29 – 2027/3/1",
    "start": "2026-01-29",
-   "end": "2027-01-10",
+   "end": "2027-03-01",
    "time": "09:30–17:30，週三休館",
    "place": "奇美博物館 1 樓特展廳（台南仁德）",
    "map": "奇美博物館",
@@ -731,9 +680,10 @@
     "28 噸巨型石雕來台",
     "台灣史上最大的古埃及展"
    ],
-   "tip": "未滿 7 歲免費\n博物館外的草地很好拍照",
-   "src": "https://www.nownews.com/news/6780293",
-   "srcName": "NOWnews"
+   "tip": "指定日期票要照原日期\n未滿 7 歲免費",
+   "src": "https://travel.yam.com/article/141948",
+   "srcName": "蕃薯藤旅遊",
+   "hot": "延展到 3/1"
   },
   {
    "id": "x-rainbow",
@@ -906,35 +856,6 @@
    "srcName": "Pinje 展覽整理"
   },
   {
-   "id": "x-bear",
-   "city": "高雄",
-   "emoji": "🐾",
-   "title": "走進有熊國黑熊特展",
-   "date": "即日起 – 12/27",
-   "time": "依佛陀紀念館開放時間",
-   "place": "佛陀紀念館禮敬大廳 2 樓（大樹區統嶺路1號）",
-   "map": "佛陀紀念館",
-   "cost": "免費",
-   "free": true,
-   "night": false,
-   "signup": false,
-   "days": [
-    "sat",
-    "sun"
-   ],
-   "kids": "全年齡，喜歡動物的孩子",
-   "points": [
-    "認識台灣黑熊的家",
-    "立體展區和保育影片",
-    "入口有大型黑熊立牌"
-   ],
-   "tip": "開放時間出發前請先確認\n館區很大，可推嬰兒車",
-   "src": "https://www.fgsbmc.org.tw/tw/exhibition.aspx?serno=187",
-   "srcName": "佛陀紀念館",
-   "start": "2026-07-20",
-   "end": "2026-12-27"
-  },
-  {
    "id": "x-kidsart",
    "city": "高雄",
    "emoji": "🎨",
@@ -964,205 +885,128 @@
    "signup": false
   }
  ],
- "presale": [
-  {
-   "id": "p-dino",
-   "city": "高雄",
-   "emoji": "🦖",
-   "title": "侏羅紀恐龍奇遇記",
-   "period": "2026/12/31 – 2027/3/1",
-   "place": "駁二 P2 倉庫（輕軌駁二大義）",
-   "map": "駁二藝術特區",
-   "kind": "早鳥票",
-   "saleText": "早鳥票賣到 12/27（日）",
-   "saleEnd": "2026-12-27",
-   "note": "暴龍區未滿 4 歲不能進",
-   "prices": [
-    {
-     "label": "早鳥單人",
-     "price": "400"
-    },
-    {
-     "label": "開展後全票",
-     "price": "480"
-    }
-   ],
-   "points": [
-    "13公尺巨型暴龍",
-    "123木頭龍互動遊戲",
-    "迅猛龍爭食秀"
-   ],
-   "kids": "全年齡，未滿 3 歲免費",
-   "buy": [
-    {
-     "name": "寬宏售票",
-     "url": "https://kham.com.tw/application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1IA8ZB9"
-    }
-   ],
-   "src": "https://supertaste.tvbs.com.tw/kids/362694",
-   "srcName": "食尚玩家"
-  }
- ],
+ "presale": [],
  "more": [
   {
    "city": "高雄",
-   "title": "漢神酷洛米聖誕樹",
-   "date": "即日起 – 2027/1/3",
-   "place": "漢神巨蛋 1F",
-   "url": "https://supertaste.tvbs.com.tw/pack/363017",
+   "title": "駁二邊緣人市集",
+   "date": "12/31 – 1/3",
+   "place": "駁二大義區",
+   "url": "https://khh.tainanoutlook.com/events/8d6a83976ee7",
+   "note": "有街頭表演"
+  },
+  {
+   "city": "高雄",
+   "title": "光漾港都奇想燈飾",
+   "date": "即日起 – 2027/2/28",
+   "place": "玉竹、南華商圈",
+   "url": "https://kaohsiung-christmas-party.tw/fantasy.html"
+  },
+  {
+   "city": "高雄",
+   "title": "鹽埕千燈季金燈塔",
+   "date": "即日起 – 2027/4/30",
+   "place": "鹽埕出張所旁",
+   "url": "https://www.ctee.com.tw/news/20261226700094-439901",
    "note": "晚上亮燈"
   },
   {
    "city": "高雄",
-   "title": "哈瑪星鐵道館小火車",
-   "date": "12/25 – 12/27",
-   "place": "駁二蓬萊倉庫",
-   "url": "https://n.yam.com/Article/20261221442430",
-   "note": "需購票"
+   "title": "漢神酷洛米聖誕樹",
+   "date": "即日起 – 2027/1/3",
+   "place": "漢神巨蛋",
+   "url": "https://supertaste.tvbs.com.tw/pack/363017",
+   "note": "最後週末"
   },
   {
    "city": "高雄",
-   "title": "兒美館聖誕導覽",
-   "date": "12/26（六）– 12/27（日）",
-   "place": "高雄兒童美術館",
-   "url": "https://n.yam.com/Article/20261221442430",
-   "note": "現場報名"
-  },
-  {
-   "city": "高雄",
-   "title": "野森動物學校麋鹿裝",
-   "date": "12 月期間",
-   "place": "內門野森動物學校",
-   "url": "https://supertaste.tvbs.com.tw/travel/363056",
-   "note": "出發前確認"
-  },
-  {
-   "city": "高雄",
-   "title": "新左營聖誕馬戲嘉年華",
-   "date": "12/26（六）",
-   "place": "環球購物中心新左營",
-   "url": "https://kidsgofun.com/explore/%E9%AB%98%E9%9B%84%E5%B8%82/events",
-   "note": "出發前確認"
-  },
-  {
-   "city": "高雄",
-   "title": "漢神樂高聖誕工作坊",
-   "date": "即日起 – 12/27",
-   "place": "漢神巨蛋 1F",
-   "url": "https://supertaste.tvbs.com.tw/kids/362794",
-   "note": "最後一週"
-  },
-  {
-   "city": "高雄",
-   "title": "駁二週末市集",
-   "date": "即日起 – 12/27",
+   "title": "駁二 1–3 月週末市集",
+   "date": "1/1 – 3/28 週末",
    "place": "駁二藝術特區",
-   "url": "https://pier2.org/activity/info/1937/",
-   "note": "最後一週"
-  },
-  {
-   "city": "高雄",
-   "title": "聖誕列車蓬萊站",
-   "date": "12/25 – 12/27",
-   "place": "駁二蓬萊區",
-   "url": "https://www.instagram.com/kaohsiung.bravo/",
-   "note": "出發前確認"
-  },
-  {
-   "city": "高雄",
-   "title": "中都窯場嘉年華",
-   "date": "12/26（六）",
-   "place": "中都唐榮磚窯廠",
-   "url": "https://www.instagram.com/kaohsiung.bravo/",
-   "note": "毛孩友善"
-  },
-  {
-   "city": "高雄",
-   "title": "剛好風土市・臘月飛雪",
-   "date": "12/26（六）– 12/27（日）",
-   "place": "岡山剛好樂群",
-   "url": "https://www.instagram.com/kaohsiung.bravo/",
-   "note": "出發前確認"
-  },
-  {
-   "city": "高雄",
-   "title": "杉林森林市集",
-   "date": "12/26（六）– 12/27（日）",
-   "place": "杉林區",
-   "url": "https://www.instagram.com/kaohsiung.bravo/",
+   "url": "https://khh.tainanoutlook.com/events/ccc534d689bb",
    "note": "出發前確認"
   },
   {
    "city": "台南",
-   "title": "臺南親子悠遊館活動",
-   "date": "12/26（六）– 12/27（日）",
-   "place": "各區親子悠遊館",
-   "url": "https://childcare.tainan.gov.tw/ParentingAct",
+   "title": "尖山埤炫光扯鈴秀",
+   "date": "1/2（六）晚上",
+   "place": "尖山埤渡假村",
+   "url": "https://n.yam.com/Article/20261224263650",
+   "note": "需購門票"
+  },
+  {
+   "city": "台南",
+   "title": "誠品恐龍樂園",
+   "date": "即日起 – 2027/4/6",
+   "place": "誠品生活台南",
+   "url": "https://www.tainanoutlook.com/activities/731586229"
+  },
+  {
+   "city": "台南",
+   "title": "七股鹽山粉紅綿羊",
+   "date": "即日起 – 2027/2/10",
+   "place": "七股鹽山",
+   "url": "https://www.tainanoutlook.com/activities/1512094127"
+  },
+  {
+   "city": "台南",
+   "title": "耶誕在南科馬戲城",
+   "date": "即日起 – 2027/1/31",
+   "place": "南科管理局南側",
+   "url": "https://newtalk.tw/news/view/2026-12-21/1078073"
+  },
+  {
+   "city": "台南",
+   "title": "芥末熊冬日飄雪秀",
+   "date": "即日起 – 2027/2/28",
+   "place": "三井OUTLET台南",
+   "url": "https://newtalk.tw/news/view/2026-12-21/1078073"
+  },
+  {
+   "city": "台南",
+   "title": "歸仁13公尺主燈《回》",
+   "date": "即日起 – 2027/2/21",
+   "place": "歸仁文化中心",
+   "url": "https://today.line.me/tw/v3/article/5yOrOKM"
+  },
+  {
+   "city": "台南",
+   "title": "十鼓新步道巫之道",
+   "date": "即日起",
+   "place": "十鼓文創園區",
+   "url": "https://n.yam.com/Article/20261223262697",
+   "note": "需購門票"
+  },
+  {
+   "city": "屏東",
+   "title": "落山風夜光馬戲火舞",
+   "date": "1/2（六）17:00",
+   "place": "車城海口公園",
+   "url": "https://www.bella.tw/articles/travel&foodies/61566/pingtung-art-festival-2026-circus-must-see-exhibitions",
+   "note": "出發前確認"
+  },
+  {
+   "city": "屏東",
+   "title": "慈鳳宮周邊燈區",
+   "date": "即日起 – 2027/3/1",
+   "place": "屏東慈鳳宮周邊",
+   "url": "https://www.businessweekly.com.tw/style/blog/3023535"
+  },
+  {
+   "city": "屏東",
+   "title": "四重溪注連繩 DIY",
+   "date": "1/2（六）15:00",
+   "place": "屏東青年旅創中心",
+   "url": "https://www.accupass.com/event/2611130401485029722080",
    "note": "需報名"
-  },
-  {
-   "city": "台南",
-   "title": "小人類淺草聖誕村",
-   "date": "即日起 – 12/27",
-   "place": "西市場",
-   "url": "https://www.tainanoutlook.com/activities/1637098169",
-   "note": "出發前確認"
-  },
-  {
-   "city": "台南",
-   "title": "神農58市集",
-   "date": "即日起 – 12/27",
-   "place": "神農街",
-   "url": "https://www.tainanoutlook.com/activities/972126582",
-   "note": "最後一週"
-  },
-  {
-   "city": "台南",
-   "title": "龍崎光節空山祭",
-   "date": "即日起 – 2027/2/14",
-   "place": "龍崎虎形山公園",
-   "url": "https://www.businessweekly.com.tw/style/blog/3023764",
-   "note": "6歲以下免費"
-  },
-  {
-   "city": "台南",
-   "title": "走馬瀨聖誕魔術秀",
-   "date": "12/26（六）",
-   "place": "走馬瀨農場",
-   "url": "https://n.yam.com/Article/20261221846263",
-   "note": "13:30 起"
   },
   {
    "city": "屏東",
    "title": "野馬戲《魔幻森林》",
-   "date": "12/26 – 2027/1/3",
+   "date": "12/26 – 1/3",
    "place": "屏東縣民公園",
    "url": "https://wekengo.tw/event/KVIn5Q/2026-ping-dong-ye-ma-xi-focasa-ma-xi-tuan-mo-huan-sen-lin",
    "note": "需購票"
-  },
-  {
-   "city": "屏東",
-   "title": "萬金聖誕季",
-   "date": "即日起 – 12/27",
-   "place": "萬金聖母聖殿",
-   "url": "https://wekengo.tw/event/UHdbLW/2026-wan-jin-sheng-dan-ji-jia-zai-wan-jin",
-   "note": "最後一週"
-  },
-  {
-   "city": "屏東",
-   "title": "紙風車阿猴落地掃",
-   "date": "即日起 – 12/27",
-   "place": "鹽埔國中",
-   "url": "https://wekengo.tw/event/OvW3JL/mian-piao-ru-chang-zhi-feng-che-a-hou-luo-di-sao-hu-wai-zhan",
-   "note": "最後一週"
-  },
-  {
-   "city": "屏東",
-   "title": "日王市集王船手繪",
-   "date": "12/26（六）",
-   "place": "王船文化館",
-   "url": "https://wekengo.tw/event/Vd2iXm/ri-wang-shi-ji-wang-chuan-shou-hui-diy-ti-yan",
-   "note": "需報名"
   }
  ]
 }
