@@ -2,84 +2,29 @@
  "week": "1/2（六）– 1/3（日）",
  "sat": "2027-01-02",
  "sun": "2027-01-03",
- "updated": "2027/01/01",
+ "updated": "2027/01/02",
  "news": {
-  "id": "2027-01-01-fri",
-  "title": "🔔 週五補充了什麼",
-  "date": "1/1（五）補充",
+  "id": "2027-01-02-sat",
+  "title": "🔔 週六補充了什麼",
+  "date": "1/2（六）補充",
   "items": [
-   "🌠 1/2 恆春流星雨導覽",
-   "✅ 週末活動都照常舉辦"
+   "🎪 屏東野馬戲免費區",
+   "➕ 新增 4 個高雄親子活動",
+   "🎄 聖誕樹移到更多活動"
   ]
  },
- "note": "元旦連假，聖誕燈最後週末\n☀️ 白天：衛武營野餐市集\n　　　　德元埤荷蘭村\n🌙 傍晚：屏東公園泡泡秀\n　　　　龍崎竹林光節",
+ "note": "元旦連假最後兩天\n☀️ 白天：屏東野馬戲免費區\n　　　　兒美館最後兩天\n🌙 傍晚：衛武營草莓市集\n　　　　大東爵士（只有六）",
  "picks": [
-  "kh-goldweek",
-  "tn-light",
-  "pt-xmas"
+  "kh-wwy",
+  "tn-deyuan",
+  "pt-circus"
  ],
  "events": [
-  {
-   "id": "kh-goldweek",
-   "city": "高雄",
-   "emoji": "🎄",
-   "title": "中央公園聖誕燈飾",
-   "hot": "最後週末",
-   "date": "即日起 – 2027/1/3",
-   "time": "燈飾 17:30–24:00\n飄雪秀每 30 分鐘一場",
-   "place": "高雄中央公園（前金區中山一路11號）",
-   "map": "高雄中央公園",
-   "cost": "免費",
-   "free": true,
-   "night": true,
-   "kids": "全年齡，推嬰兒車也OK",
-   "points": [
-    "26公尺星光之冠聖誕樹",
-    "飄雪泡泡燈光秀",
-    "8 組主題燈飾"
-   ],
-   "tip": "1/3 是最後一天\n捷運中央公園站就到",
-   "src": "https://khh.tainanoutlook.com/events/d55fff4b3ee5",
-   "srcName": "高雄活動大集合",
-   "days": [
-    "sat",
-    "sun"
-   ],
-   "signup": false
-  },
-  {
-   "id": "kh-kmc",
-   "city": "高雄",
-   "emoji": "🎄",
-   "title": "高流粉勾聖誕樹",
-   "hot": "最後週末",
-   "date": "即日起 – 2027/1/3",
-   "time": "17:30–23:00\n每 30 分鐘燈光秀",
-   "place": "高雄流行音樂中心 鯨魚堤岸（鹽埕區真愛路1號）",
-   "map": "高雄流行音樂中心",
-   "cost": "免費",
-   "free": true,
-   "night": true,
-   "kids": "全年齡",
-   "points": [
-    "17公尺粉勾聖誕樹",
-    "3 分鐘燈光音樂秀",
-    "旋轉木馬拍照裝置"
-   ],
-   "tip": "市集已結束，只剩燈飾\n搭輕軌到光榮碼頭站",
-   "src": "https://khh.tainanoutlook.com/events/d934d860467f",
-   "srcName": "高雄活動大集合",
-   "days": [
-    "sat",
-    "sun"
-   ],
-   "signup": false
-  },
   {
    "id": "kh-wwy",
    "city": "高雄",
    "emoji": "🛍️",
-   "title": "衛武營元旦新年市集",
+   "title": "衛武營莓好聲活節",
    "hot": "連假限定",
    "date": "1/1（五）– 1/3（日）",
    "time": "15:00–20:30",
@@ -90,9 +35,9 @@
    "night": true,
    "kids": "全年齡，推嬰兒車也OK",
    "points": [
+    "元旦市集自由逛",
     "帶野餐墊草地野餐",
-    "桌遊租借",
-    "氣球、扯鈴街頭表演"
+    "草莓甜點（自費）"
    ],
    "tip": "帶野餐墊來\n消費滿額送限量小卡",
    "src": "https://khh.tainanoutlook.com/events/106ce92fc8d4",
@@ -132,34 +77,6 @@
    "signup": false
   },
   {
-   "id": "kh-skm",
-   "city": "高雄",
-   "emoji": "🎄",
-   "title": "草衙雪光聖誕樹",
-   "date": "即日起 – 2027/1/3",
-   "time": "雪花秀 14:00–21:30\n每 30 分鐘一場",
-   "place": "SKM Park Outlets 草衙（前鎮區中安路1-1號）",
-   "map": "SKM Park Outlets 高雄草衙",
-   "cost": "免費",
-   "free": true,
-   "night": true,
-   "kids": "全年齡，白天就能看雪花",
-   "points": [
-    "白天就有雪花秀",
-    "寶可夢聖誕場景",
-    "旁邊是鈴鹿賽道樂園"
-   ],
-   "tip": "捷運草衙站 2 號出口\n午睡後來剛好",
-   "src": "https://www.marieclaire.com.tw/lifestyle/travel/97153",
-   "srcName": "美麗佳人",
-   "days": [
-    "sat",
-    "sun"
-   ],
-   "signup": false,
-   "hot": "最後週末"
-  },
-  {
    "id": "kh-eda",
    "city": "高雄",
    "emoji": "🛝",
@@ -186,6 +103,116 @@
     "sun"
    ],
    "signup": false
+  },
+  {
+   "id": "kh-kidsart",
+   "city": "高雄",
+   "emoji": "🎨",
+   "title": "兒美館生活藏寶圖",
+   "hot": "1/3 最後一天",
+   "date": "即日起 – 2027/1/3",
+   "time": "09:30–17:30",
+   "place": "高雄市立美術館 兒童美術館（鼓山區馬卡道路330號）",
+   "map": "高雄市立美術館兒童美術館",
+   "cost": "散客免費入場",
+   "free": true,
+   "night": false,
+   "signup": false,
+   "kids": "0–6 歲也能玩，動手玩藝術",
+   "points": [
+    "找找家裡也有的蔬果",
+    "鐵窗花、光影互動區",
+    "黏土創作桌"
+   ],
+   "tip": "1/3 是最後一天\n出發前請先確認",
+   "src": "https://www.threads.com/@free4amber/post/DhpoxCEiTxG",
+   "srcName": "free4amber（Threads）",
+   "days": [
+    "sat",
+    "sun"
+   ]
+  },
+  {
+   "id": "kh-jazz",
+   "city": "高雄",
+   "emoji": "🎤",
+   "title": "《爵士的一百年》",
+   "hot": "只有週六",
+   "date": "1/2（六）",
+   "time": "17:00–18:00",
+   "place": "大東文化藝術中心 戶外舞台（鳳山區光遠路161號）",
+   "map": "大東文化藝術中心",
+   "cost": "免費，免票入場",
+   "free": true,
+   "night": true,
+   "signup": false,
+   "kids": "全年齡，帶野餐墊",
+   "points": [
+    "戶外爵士音樂會",
+    "跟孩子一起打拍子",
+    "免票直接到場"
+   ],
+   "tip": "出發前請先確認\n捷運大東站就到",
+   "src": "https://www.threads.com/@free4amber/post/DhpoxCEiTxG",
+   "srcName": "free4amber（Threads）",
+   "days": [
+    "sat"
+   ]
+  },
+  {
+   "id": "kh-paper",
+   "city": "高雄",
+   "emoji": "🧸",
+   "title": "紙風車《寶莉回家》",
+   "hot": "只有週日",
+   "date": "1/3（日）",
+   "time": "16:00 開演",
+   "place": "阿蓮區中路萬福宮廣場（玄中路175號）",
+   "map": "阿蓮中路萬福宮",
+   "cost": "免費",
+   "free": true,
+   "night": false,
+   "signup": false,
+   "kids": "全年齡，帶小椅子或墊子",
+   "points": [
+    "紙風車戶外兒童劇",
+    "陪小颱風寶莉找家",
+    "免費到場"
+   ],
+   "tip": "戶外廣場早點去卡位\n出發前請先確認",
+   "src": "https://www.threads.com/@free4amber/post/DhpoxCEiTxG",
+   "srcName": "free4amber（Threads）",
+   "days": [
+    "sun"
+   ]
+  },
+  {
+   "id": "kh-picbook",
+   "city": "高雄",
+   "emoji": "📚",
+   "title": "《你看，有聲音！》",
+   "hot": "免費共讀",
+   "date": "1/2（六）– 1/3（日）",
+   "time": "10:00–22:00",
+   "place": "高市圖總館 B1 國際繪本中心（前鎮區新光路61號）",
+   "map": "高雄市立圖書館總館",
+   "cost": "免費",
+   "free": true,
+   "night": true,
+   "signup": false,
+   "kids": "0–6 歲，幫繪本配音",
+   "points": [
+    "聲音主題繪本展",
+    "讓孩子幫繪本配音",
+    "自由入場共讀"
+   ],
+   "tip": "下雨天的好去處\n出發前請先確認",
+   "src": "https://www.threads.com/@free4amber/post/DhpoxCEiTxG",
+   "srcName": "free4amber（Threads）",
+   "days": [
+    "sat",
+    "sun"
+   ]
   },
   {
    "id": "tn-light",
@@ -272,60 +299,33 @@
    "signup": false
   },
   {
-   "id": "tn-skm",
-   "city": "台南",
+   "id": "pt-circus",
+   "city": "屏東",
    "emoji": "🛝",
-   "title": "西門寶可夢聖誕樹",
-   "date": "即日起 – 2027/1/3",
-   "time": "11:00–21:00\n飄雪秀 17–21 點每整點",
-   "place": "新光三越台南新天地 西門廣場（中西區西門路一段658號）",
-   "map": "新光三越台南新天地",
-   "cost": "免費參觀，遊樂設施另購票",
+   "title": "屏東野馬戲",
+   "hot": "1/3 最後一天",
+   "date": "12/26 – 2027/1/3",
+   "time": "免費區開放時間\n請看縣府文化處公告",
+   "place": "屏東縣民公園 大草原區（屏東市台糖街）",
+   "map": "屏東縣民公園",
+   "cost": "戶外體驗、市集、舞台免費；《魔幻森林》售票已完售",
    "free": true,
    "night": true,
-   "kids": "全年齡，設施看身高",
+   "signup": false,
+   "kids": "全年齡，攀爬走繩看身高",
    "points": [
-    "16公尺寶可夢聖誕樹",
-    "摩天輪、旋轉木馬",
-    "咖啡杯、海盜船"
+    "冒險高空塔、森林走繩",
+    "35 攤野趣市集",
+    "小丑、高蹺巨人表演",
+    "滑板示範與體驗"
    ],
-   "tip": "設施票價現場公告\n傍晚來可看飄雪秀",
-   "src": "https://cpok.tw/74856",
-   "srcName": "cpok 台南聖誕整理",
+   "tip": "售票演出已完售\n免費區不用票直接逛",
+   "src": "https://500times.udn.com/wtimes/story/12672/9971165",
+   "srcName": "500輯",
    "days": [
     "sat",
     "sun"
-   ],
-   "signup": false,
-   "hot": "最後週末"
-  },
-  {
-   "id": "tn-tsmall",
-   "city": "台南",
-   "emoji": "🚗",
-   "title": "南紡汽車聖誕樹",
-   "date": "即日起 – 2027/1/3",
-   "time": "燈光秀 18–22 點每整點\n雪花秀 19:00、20:00",
-   "place": "南紡購物中心 A2 館南紡廣場（東區中華東路一段366號）",
-   "map": "南紡購物中心",
-   "cost": "免費",
-   "free": true,
-   "night": true,
-   "kids": "全年齡，愛車車的孩子",
-   "points": [
-    "13公尺汽車聖誕樹",
-    "TOMICA、迪士尼車款",
-    "週末晚上有雪花秀"
-   ],
-   "tip": "雪花秀只有週五六日\n19、20 點各一場",
-   "src": "https://cpok.tw/74856",
-   "srcName": "cpok 台南聖誕整理",
-   "days": [
-    "sat",
-    "sun"
-   ],
-   "signup": false,
-   "hot": "最後週末"
+   ]
   },
   {
    "id": "pt-xmas",
@@ -350,34 +350,6 @@
    "tip": "1/3 是最後一天\n18:00 前到先看泡泡秀",
    "src": "https://www.amazing-pingtung.com/ptcm",
    "srcName": "屏東聖誕節官網",
-   "days": [
-    "sat",
-    "sun"
-   ],
-   "hot": "最後週末"
-  },
-  {
-   "id": "pt-wandan",
-   "city": "屏東",
-   "emoji": "🌳",
-   "title": "點亮萬丹森林公園",
-   "date": "即日起 – 2027/1/3（每天）",
-   "time": "亮燈 17:30–21:00",
-   "place": "萬丹森林公園（萬丹鄉）",
-   "map": "萬丹森林公園",
-   "cost": "免費",
-   "free": true,
-   "night": true,
-   "signup": false,
-   "kids": "全年齡，推嬰兒車也OK",
-   "points": [
-    "巨型主燈小萬",
-    "紅豆、苦瓜主題燈飾",
-    "傍晚散步賞燈"
-   ],
-   "tip": "公園很大\n帶滑步車剛好",
-   "src": "https://wekengo.tw/event/hKN1Bv/hello-wan-dian-liang-wan-dan-sen-lin-gong-yuan-wan-sheng-jie",
-   "srcName": "週末去哪",
    "days": [
     "sat",
     "sun"
@@ -852,35 +824,6 @@
    "tip": "可以和駁二、哈瑪星\n排同一天",
    "src": "https://pinje1225.pixnet.net/blog/posts/8230022556",
    "srcName": "Pinje 展覽整理"
-  },
-  {
-   "id": "x-kidsart",
-   "city": "高雄",
-   "emoji": "🎨",
-   "title": "兒美館生活藏寶圖",
-   "date": "即日起 – 2027/1/3",
-   "start": "2026-12-14",
-   "end": "2027-01-03",
-   "time": "開放時間請看館方公告",
-   "place": "高雄市立美術館 兒童美術館（鼓山區馬卡道路330號）",
-   "map": "高雄市立美術館兒童美術館",
-   "cost": "請看館方公告",
-   "free": false,
-   "night": false,
-   "kids": "3 歲以上，動手玩藝術",
-   "points": [
-    "13位藝術家作品",
-    "黏土、光影互動區",
-    "有動手創作區"
-   ],
-   "tip": "出發前請先確認\n開放時間和票價",
-   "src": "https://today.line.me/tw/v3/article/XY87q2X",
-   "srcName": "LINE TODAY",
-   "days": [
-    "sat",
-    "sun"
-   ],
-   "signup": false
   }
  ],
  "presale": [],
@@ -918,19 +861,35 @@
   },
   {
    "city": "高雄",
-   "title": "漢神酷洛米聖誕樹",
-   "date": "即日起 – 2027/1/3",
-   "place": "漢神巨蛋",
-   "url": "https://supertaste.tvbs.com.tw/pack/363017",
-   "note": "最後週末"
-  },
-  {
-   "city": "高雄",
    "title": "駁二 1–3 月週末市集",
    "date": "1/1 – 3/28 週末",
    "place": "駁二藝術特區",
    "url": "https://khh.tainanoutlook.com/events/ccc534d689bb",
    "note": "出發前確認"
+  },
+  {
+   "city": "高雄",
+   "title": "中央公園聖誕燈飾",
+   "date": "即日起 – 2027/1/3",
+   "place": "高雄中央公園",
+   "url": "https://khh.tainanoutlook.com/events/d55fff4b3ee5",
+   "note": "飄雪秀"
+  },
+  {
+   "city": "高雄",
+   "title": "高流粉勾聖誕樹",
+   "date": "即日起 – 2027/1/3",
+   "place": "高流鯨魚堤岸",
+   "url": "https://khh.tainanoutlook.com/events/d934d860467f",
+   "note": "最後週末"
+  },
+  {
+   "city": "高雄",
+   "title": "草衙雪光聖誕樹",
+   "date": "即日起 – 2027/1/3",
+   "place": "SKM草衙",
+   "url": "https://www.marieclaire.com.tw/lifestyle/travel/97153",
+   "note": "白天雪花秀"
   },
   {
    "city": "台南",
@@ -977,11 +936,19 @@
   },
   {
    "city": "台南",
-   "title": "十鼓新步道巫之道",
-   "date": "即日起",
-   "place": "十鼓文創園區",
-   "url": "https://n.yam.com/Article/20261223262697",
-   "note": "需購門票"
+   "title": "西門寶可夢聖誕樹",
+   "date": "即日起 – 2027/1/3",
+   "place": "新光三越新天地",
+   "url": "https://cpok.tw/74856",
+   "note": "最後週末"
+  },
+  {
+   "city": "台南",
+   "title": "南紡汽車聖誕樹",
+   "date": "即日起 – 2027/1/3",
+   "place": "南紡購物中心",
+   "url": "https://cpok.tw/74856",
+   "note": "雪花秀"
   },
   {
    "city": "屏東",
@@ -993,13 +960,6 @@
   },
   {
    "city": "屏東",
-   "title": "慈鳳宮周邊燈區",
-   "date": "即日起 – 2027/3/1",
-   "place": "屏東慈鳳宮周邊",
-   "url": "https://www.businessweekly.com.tw/style/blog/3023535"
-  },
-  {
-   "city": "屏東",
    "title": "四重溪注連繩 DIY",
    "date": "1/2（六）15:00",
    "place": "屏東青年旅創中心",
@@ -1008,19 +968,19 @@
   },
   {
    "city": "屏東",
-   "title": "野馬戲《魔幻森林》",
-   "date": "12/26 – 1/3",
-   "place": "屏東縣民公園",
-   "url": "https://wekengo.tw/event/KVIn5Q/2026-ping-dong-ye-ma-xi-focasa-ma-xi-tuan-mo-huan-sen-lin",
-   "note": "需購票"
-  },
-  {
-   "city": "屏東",
    "title": "恆春追星季流星雨導覽",
    "date": "1/2（六）22:00",
    "place": "恆春出火地質公園",
    "url": "https://www.cna.com.tw/news/aloc/202612280079.aspx",
    "note": "深夜，要保暖"
+  },
+  {
+   "city": "屏東",
+   "title": "點亮萬丹森林公園",
+   "date": "即日起 – 2027/1/3",
+   "place": "萬丹森林公園",
+   "url": "https://wekengo.tw/event/hKN1Bv/hello-wan-dian-liang-wan-dan-sen-lin-gong-yuan-wan-sheng-jie",
+   "note": "免費"
   }
  ]
 }
