@@ -1,5 +1,5 @@
 {
- "updated": "2026/11/30",
+ "updated": "2027/01/02",
  "shops": [
   {
    "id": "zone-cafe",
@@ -345,6 +345,21 @@
    "votes": 2,
    "desc": "鳳山在地人愛吃的早午餐\n有網友說「超頂」",
    "map": "早·迷鹿 Morning Deer 鳳山"
+  },
+  {
+   "id": "nrail-coffee",
+   "city": "高雄",
+   "area": "苓雅區",
+   "type": "好玩的店",
+   "emoji": "🧸",
+   "name": "N鐵 Coffee Railway 鐵道咖啡",
+   "votes": 1,
+   "kidsOk": "可帶小孩",
+   "desc": "自己開模型小火車的咖啡店\n在室內，下雨天也能去",
+   "kids": "愛火車的孩子會玩到不想走\n模型精細，小小孩要牽好\n假日常客滿，先私訊預約\n週二、三休息",
+   "price": "低消每人 100 元\n租火車開 30 分鐘 200 元\n自備火車 30 分鐘 150 元\n（網友分享）",
+   "map": "N鐵 Coffee Railway 高雄市苓雅區林森二路87號",
+   "ig": "https://www.instagram.com/nrail_coffee.railway/"
   }
  ]
 }
